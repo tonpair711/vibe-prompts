@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>問問阿嬸 Vibe Coding 提示詞懶人包｜每集的指令一鍵複製</title>
+<meta name="description" content="問問阿嬸 Vibe Coding 從 0 開始：每一集影片用到的提示詞，一鍵複製貼給 Gemini，從幸運轉盤做到自己的小工具。">
+<meta property="og:title" content="問問阿嬸 Vibe Coding 提示詞懶人包">
+<meta property="og:description" content="每集影片的提示詞，一鍵複製，貼給 AI 就能做出自己的小工具。">
+<meta name="robots" content="index,follow">
+<style>
+  :root{--bg:#fbf6ec;--card:#fff;--ink:#2b2418;--sub:#6b5f4c;--line:#e6dcc8;--red:#d93a52;--blue:#1d4f91;--code:#f3ecdd}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{background:var(--red);color:#fff;padding:28px 20px 24px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  header .wrap{padding:0}
+  h1{margin:0 0 6px;font-size:26px;line-height:1.35}
+  header p{margin:0;opacity:.95}
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+  nav a{flex:none;text-decoration:none;color:var(--blue);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px}
+  section{margin:30px 0}
+  h2{font-size:21px;margin:0 0 4px;color:var(--blue)}
+  h2 small{font-weight:400;color:var(--sub);font-size:14px;margin-left:6px}
+  .lead{color:var(--sub);margin:0 0 14px}
+  .tip{background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:8px;padding:14px 16px;margin:18px 0}
+  .tip ul{margin:6px 0 0;padding-left:20px}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+  .p h3{margin:0;padding:12px 16px 0;font-size:17px}
+  .where{padding:2px 16px 8px;color:var(--sub);font-size:13.5px}
+  pre{margin:0;padding:14px 16px;background:var(--code);white-space:pre-wrap;word-break:break-word;font:15px/1.7 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;border-top:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .see{color:var(--sub);font-size:14px;flex:1;min-width:160px}
+  button.cp{background:var(--red);color:#fff;border:0;border-radius:8px;padding:9px 20px;font:inherit;font-size:15px;cursor:pointer;min-width:110px}
+  button.cp:hover{filter:brightness(1.07)}
+  button.cp.ok{background:#2a8a55}
+  table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:15px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:#f3ecdd}
+  .play{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .play a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+  .play a b{display:block;color:var(--blue);margin-bottom:2px}
+  .play a span{color:var(--sub);font-size:14px}
+  footer{padding:30px 0 50px;color:var(--sub);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>問問阿嬸 Vibe Coding 提示詞懶人包</h1>
+  <p>影片裡每一集用到的指令都在這裡，按「複製」，貼給 Gemini 就能用。</p>
+</div></header>
+<nav><div class="wrap" id="nav"></div></nav>
+
+<main class="wrap">
+  <div class="tip"><b>怎麼用</b>
+    <ul>
+      <li>按「複製」，整段一次貼給 AI，不要一行一行分開貼。</li>
+      <li>括號裡寫「（貼上……）」的地方，換成你自己的內容再送出。</li>
+      <li>視窗 1 用一般對話；視窗 2 選 Canvas，後面的步驟全部貼在同一個 Canvas 對話裡，不要每做一步就開新的。</li>
+      <li>AI 每次大約要 1 到 3 分鐘，畫面還在變，就代表還在做，不用再按一次。</li>
+    </ul>
+  </div>
+  <div id="app"></div>
+
+  <section id="play">
+    <h2>試玩區<small>用同一個轉盤做出來的六個工具</small></h2>
+    <p class="lead">都是 AI 做出來的單一網頁，手機打開就能玩。</p>
+    <div class="play">
+      <a href="play/truth-or-dare.html"><b>真心話大冒險</b><span>停下後跳出一題，可以換題</span></a>
+      <a href="play/team-tasks.html"><b>團康任務轉盤</b><span>抽中後三十秒倒數</span></a>
+      <a href="play/report-order.html"><b>報告順序抽籤</b><span>抽過的組排進上台順序</span></a>
+      <a href="play/club-lottery.html"><b>社團抽獎</b><span>格子大小不同，機率不同</span></a>
+      <a href="play/study-pick.html"><b>今天先讀哪一科</b><span>抽中後開始二十五分鐘</span></a>
+      <a href="play/night-snack.html"><b>宵夜誰去買</b><span>記下每個人被抽中幾次</span></a>
+      <a href="play/lucky-wheel.html"><b>今天吃什麼</b><span>第 1 到 6 集做的幸運轉盤</span></a>
+    </div>
+  </section>
+
+  <section id="help">
+    <h2>遇到問題怎麼辦</h2>
+    <table>
+      <tr><th>狀況</th><th>可以這樣做</th></tr>
+      <tr><td>AI 做完，前面做好的功能不見了</td><td>貼這句：剛剛這版改壞了，請退回上一個正常運作的版本。再不行，開新對話，把需求合併成一段話重來。</td></tr>
+      <tr><td>貼了需求，AI 就直接開始寫程式</td><td>貼這句：請先停下，不要寫程式，記住剛才的需求就好，等我說開始做再動手。</td></tr>
+      <tr><td>AI 只做了一半，或畫面一片空白</td><td>不要重複送出。請 AI：請把完整的程式碼重新輸出一次，不要省略任何部分。</td></tr>
+      <tr><td>轉盤停下來，指針指的格子和「抽中」寫的不一樣</td><td>貼這句：轉盤停下後，指針指到的格子和下方「抽中」顯示的不一樣，請修好，其他不要動。</td></tr>
+      <tr><td>改完之後，轉盤的顏色不見了</td><td>貼這句：剛剛這版改壞了，轉盤每一格的顏色不見了，請把顏色加回來，其他不要動。</td></tr>
+      <tr><td>按了「開始轉」沒有聲音</td><td>先確認電腦沒有靜音。有些瀏覽器要先點一下畫面才會出聲，這是瀏覽器的設定。</td></tr>
+      <tr><td>換了用途，轉盤還是舊的選項</td><td>瀏覽器還記得上次存的選項。按「編輯選項」貼上新選項再按「套用」；或貼這句：轉盤還是舊的選項，請改成新用途的選項，其他不要動。</td></tr>
+      <tr><td>改了好幾次，越改越亂</td><td>對話太長，AI 開始記不住。複製程式碼，開新的 Canvas 對話貼上，再繼續。</td></tr>
+      <tr><td>不知道要怎麼請 AI 改</td><td>一次只講一件事，說哪裡、要怎樣、其他不要動。例如：請把「開始轉」按鈕再放大一點，其他不要動。</td></tr>
+    </table>
+  </section>
+</main>
+<footer><div class="wrap">問問阿嬸　部分內容由 AI 協助製作</div></footer>
+
+<script>
+const END = "\n請只完成上述要求。\n不要動其他程式碼。\n保持原本功能正常。";
+const PERSONA = "你是一位擅長做網頁小工具的助手(P)，專門幫一般人把生活裡的小選擇變得公平又好玩(A)。使用的人是一般人，他們沒有寫過程式(R)。接下來我們要一起規劃一個「幸運轉盤」(T)，做出來的成果是一個 index.html 網頁檔，繁體中文，手機和電腦都能用，畫面中間一個分成六格的圓形轉盤，下面一顆「開始轉」按鈕(S)。現在只負責聽我說：不要寫任何程式碼、不要做出網頁，等我說「開始做」才動手。請只回答「了解」。";
+const USE = (t) => "請把這個轉盤改成「" + t + "」：標題改成「" + t + "」，";
+const NOOLD = "瀏覽器裡存過的舊選項不要再用。";
+
+const EPS = [
+ {id:"e1", t:"第 1 集　口訣 PARTS", sub:"五件事交代清楚", lead:"這一集沒有要貼的指令，先記住這個口訣。", table:[
+   ["P　Persona　角色","AI 要扮演誰"],["A　Aim　目的","要 AI 達成什麼：規劃、整理、做好成品"],
+   ["R　Recipients　對象","做出來的東西，給誰用"],["T　Theme　主題","這次要做的是什麼"],["S　Structure　結構","成果要做成什麼樣子：格式、版面、怎麼呈現"]], items:[]},
+ {id:"e2", t:"第 2 集　先指定角色，再請 AI 反問", sub:"實作 1 到 5", lead:"兩個視窗，第一句話都先讓 AI 知道自己是誰，要幫誰做事。", items:[
+   {n:"實作 1 與 2　指定角色，先不要動手", w:"貼在視窗 1（一般對話）和視窗 2（新對話，工具選 Canvas），兩個視窗都貼同一段", see:"AI 只回答「了解」", p:PERSONA},
+   {n:"實作 3　請 AI 一題一題反問", w:"貼在視窗 1，接在實作 1 後面", see:"AI 開始問第 1 題，每題有數字選項，照需求回答；看不懂就回「請你建議」", p:"請幫我規劃一個給一般人使用的「幸運轉盤」網頁小程式，按一下就會轉，停下來指到的那一格就是結果，可以用來決定午餐吃什麼、分組報告誰先上台。我已經確定要有：六格選項、轉的時候會慢慢停下來、停下來要有慶祝效果。請你自己判斷還有哪些事最需要問我，一題一題問我，一共問 5 題，每題提供數字選項讓我輸入數字。現在只負責提問：不要寫任何程式碼、不要做出網頁，也不要先給範例或答案。每次只問一題，等我回答完才問下一題，五題都問完之前不要做任何事。請先問我第一個問題。"},
+   {n:"實作 4　整理成一段需求描述", w:"貼在視窗 1，五題都答完之後", see:"AI 整理出一段需求，整段複製起來，下一步貼到視窗 2", p:"請根據我剛才回答的所有選項，整理出一段完整的繁體中文需求描述，方便我後續拿去做這個幸運轉盤網頁。這一步只整理文字，不要寫任何程式碼，也不要做出網頁。"},
+   {n:"實作 5　把需求帶到視窗 2", w:"貼在視窗 2，接在實作 2 後面", see:"AI 只回答「了解」，還沒有開始寫程式", p:"這是我在另一個視窗跟 AI 討論後整理好的需求描述，請先記住。現在還不要寫任何程式碼、不要做出網頁，等我說「開始做」才動手。請只回答「了解」。\n（在這一行下面，貼上實作 4 在視窗 1 整理好的需求描述，一起送出）"}]},
+ {id:"e3", t:"第 3 集　把「好看」說清楚", sub:"實作 6", lead:"畫面長什麼樣子，也是用講的。顏色、字體、大小，都可以指定。", table:[
+   ["暗暗的、很酷","深藍黑底 (#020617)、白色字"],["顏色要繽紛","六格依序用 #FF6B6B、#FFC145、#2EC4B6……"],["字體清楚一點","用思源黑體 (Noto Sans TC)"],["轉盤大一點","直徑 360 px"],["按鈕要明顯","底色 #FF6B6B，大大的「開始轉」"]], tableHead:["模糊的說法","清楚的說法"], items:[
+   {n:"實作 6　設定風格，先做出畫面", w:"貼在視窗 2，接在實作 5 後面", see:"出現轉盤和「開始轉」按鈕，按鈕先不會動", p:"請做一個「幸運轉盤」(T)，一個 index.html，不使用外部資源，繁體中文，手機和電腦都能用(S)。\n深色風格：底色 #020617，文字白色。上方標題「今天吃什麼？」。中間一個直徑 360px 的圓形轉盤，平均分成六格，依序寫上：便當、拉麵、滷肉飯、麥當勞、火鍋、學餐，顏色依序是 #FF6B6B、#FFC145、#2EC4B6、#4EA8DE、#9D4EDD、#FF8C42，字是白色。轉盤正上方一個朝下的白色三角形指針，固定不動；轉盤下方一顆大大的「開始轉」按鈕，底色 #FF6B6B。這一步只做畫面，按鈕先不用有功能(S)。\n不要使用 alert、confirm、prompt 跳窗；程式保持精簡，分區寫清楚，每區用註解寫負責什麼。"}]},
+ {id:"e4", t:"第 4 集　一次只加一個功能", sub:"實作 7、8", lead:"每一句都固定用這三句收尾，AI 才不會順手改壞別的地方。", items:[
+   {n:"實作 7　按下去，轉盤會轉、慢慢停", w:"貼在視窗 2，接在上一步後面", see:"按「開始轉」，轉好幾圈、慢慢停下，下方出現「抽中：拉麵」", p:"請加上旋轉功能：按「開始轉」，轉盤快速旋轉，圈數隨機（至少 5 圈），大約 4 秒內慢慢減速停下，像真的轉盤一樣。停下後，指針一定要對準某一格的中間，並在轉盤下方顯示「抽中：拉麵」（依實際指到的那一格）。" + END},
+   {n:"實作 8　選項可以自己改", w:"貼在視窗 2，接在上一步後面", see:"按「編輯選項」，一行一個，改成三組按「套用」轉盤變三格；只留一個會出現紅字", p:"請加上「編輯選項」：轉盤下方放一顆「編輯選項」按鈕，按下後在頁面裡打開一個面板，有一個大文字框（提示文字「一行一個選項」），預設是目前的六個，下面兩顆按鈕「套用」與「取消」。按「套用」後，轉盤依文字框重新分格（2 到 12 個都可以），顏色依序循環使用原本六種顏色。少於 2 個時，面板裡顯示紅字「至少要 2 個選項」，不套用。" + END}]},
+ {id:"e5", t:"第 5 集　按了要有回應，按錯不出事", sub:"實作 9、10", lead:"反饋：讓人知道有按到。防呆：按錯了也不出事。", items:[
+   {n:"實作 9　抽中了，要有慶祝", w:"貼在視窗 2，接在上一步後面", see:"停下瞬間灑彩帶、響一聲「叮」，中間放大顯示結果，約 2 秒後淡出", p:"請加上慶祝效果：轉盤停下的瞬間，畫面灑下彩色紙片動畫，同時用瀏覽器內建的聲音（Web Audio）播放一聲清脆的「叮」，畫面中間放大顯示抽中的那一格，例如「拉麵！」，約 2 秒後淡出。動畫不可以擋住後面的按鈕。" + END},
+   {n:"實作 10　轉動中，按鈕不能再按", w:"貼在視窗 2，接在上一步後面", see:"按下去後按鈕變灰、寫著「轉動中…」，連按也沒反應；停下後變回「開始轉」", p:"請加上防呆：轉盤轉動時，「開始轉」按鈕變灰、按了沒有反應，按鈕文字改成「轉動中…」；停下後才恢復成「開始轉」。" + END}]},
+ {id:"e6", t:"第 6 集　試用修正", sub:"修正 11、12", lead:"做到這裡先停一下，真的用用看，哪裡不順，就用一句話請 AI 改。", items:[
+   {n:"修正 11　轉盤上的字轉正", w:"貼在視窗 2，接在上一步後面", see:"不管轉盤停在哪裡，停下後每一格的字都是正的", p:"試用後發現：轉盤停下來之後，有些格子的字是倒過來的，要歪頭才看得懂。請在轉盤每次停下後，依照轉盤停住的角度重新排好每一格的字，讓每一格的字都保持正的、由左往右好讀，不要上下顛倒；每一格的顏色要保留。" + END},
+   {n:"修正 12　重新整理，選項還在", w:"貼在視窗 2，接在上一步後面", see:"改好的選項，重新整理網頁之後還在", p:"試用後發現：改好的選項，重新整理網頁就不見了。請把選項存進這台電腦的瀏覽器（localStorage），下次打開還在；如果瀏覽器不讓儲存，請安靜略過，不要出現錯誤，也不要跳窗。" + END}],
+   table:[["多了不要的東西","請把右上角的說明文字拿掉，其他不要動"],["少了想要的東西","請在最下面，加一行「共 6 個選項」"],["看起來不對","「開始轉」按鈕太小，請放大一點"],["功能不能用了","「開始轉」按了沒反應，請修好"],["整個改壞了","剛剛這版改壞了，請退回上一個正常運作的版本"]], tableHead:["情況","這樣說"]},
+ {id:"e7", t:"第 7 集　換用途，再自己做一個", sub:"實作 13、14", lead:"換一個用途，只要改三樣：標題、選項、再加一個功能。六個選一個貼在視窗 2。", items:[
+   {n:"實作 13　真心話大冒險", w:"貼在視窗 2，加入功能", see:"只剩「真心話」「大冒險」兩格，停下後跳出一題，可以按「換一題」", p:USE("真心話大冒險") + "選項改成兩格「真心話」和「大冒險」，" + NOOLD + "轉盤停下後，在「抽中：」下方從對應的題庫隨機顯示一題，旁邊放一顆「換一題」按鈕。真心話和大冒險各準備 8 題，題目要輕鬆好玩，不問隱私、不碰身體接觸、不讓人難堪。" + END},
+   {n:"實作 13　團康任務轉盤", w:"貼在視窗 2，加入功能", see:"八格任務，抽中後從 30 秒倒數，數到 0 出現「時間到！」", p:USE("團康任務轉盤") + "選項改成八格：唱一段副歌、模仿一種動物、用三個詞介紹自己、做 10 下開合跳、說一個冷笑話、跟大家比一個愛心、說出左邊同學的一個優點、指定下一位上場，" + NOOLD + "抽中後，在「抽中：」下方出現 30 秒倒數，數字每秒減 1，數到 0 顯示「時間到！」。" + END},
+   {n:"修正 13　長的任務，字擠在一起", w:"貼在視窗 2，試用修正", see:"每一格的字都放得下，不會互相重疊", p:"試用後發現：比較長的選項（例如「說出左邊同學的一個優點」），字在格子裡擠在一起、互相重疊。請讓每一格的字都放得下：字太長就自動縮小字體或分成兩行，不要超出格子，也不要上下顛倒。" + END},
+   {n:"實作 13　報告順序抽籤", w:"貼在視窗 2，加入功能", see:"抽中的組從轉盤拿掉，依序排進「上台順序」清單；抽到最後，按鈕變成「重新抽」", p:USE("報告順序抽籤") + "選項改成「第一組」到「第六組」，" + NOOLD + "每抽中一組，就把那一組從轉盤拿掉，並依序加到「上台順序」清單（1. 第三組、2. 第五組……），電腦上放在轉盤右邊，手機上放在按鈕下方。只剩最後一組時，直接把它排進清單，按鈕改成「重新抽」，按下後恢復六組、清空清單。" + END},
+   {n:"實作 13　社團抽獎", w:"貼在視窗 2，加入功能", see:"大獎的格子比較小、比較難抽中；在「編輯選項」寫「獎項,數字」就能調整機率", p:USE("社團抽獎") + "選項改成：頭獎 藍牙耳機、二獎 飲料兌換券、三獎 文具組、再轉一次、銘謝惠顧，" + NOOLD + "每個獎項的格子大小可以不同：在「編輯選項」裡，每一行寫成「獎項,數字」，數字越大，格子越大、越容易抽中，沒寫數字就當作 1。預設是：頭獎 藍牙耳機,1、二獎 飲料兌換券,2、三獎 文具組,3、再轉一次,2、銘謝惠顧,4。指針停在哪一格，「抽中：」就顯示哪一格。" + END},
+   {n:"修正 13　頭獎那一格太窄，字被切掉", w:"貼在視窗 2，試用修正", see:"頭獎那一格的字縮小或分兩行，整段都看得到", p:"試用後發現：頭獎那一格太窄，「頭獎 藍牙耳機」的字被切掉了。請讓每一格的字都完整放進自己的格子裡：格子比較窄的，字就自動縮小或分成兩行，不要超出格子，也不要上下顛倒。" + END},
+   {n:"實作 13　今天先讀哪一科", w:"貼在視窗 2，加入功能", see:"抽中一科後出現「開始讀 25 分鐘」，按下就從 25:00 開始倒數", p:USE("今天先讀哪一科") + "選項改成：微積分、經濟學、英文、程式設計、統計學、通識課，" + NOOLD + "抽中後，在「抽中：」下方出現一顆「開始讀 25 分鐘」按鈕，按下後顯示 25:00 開始倒數；時間到，顯示「休息 5 分鐘！」。" + END},
+   {n:"實作 13　宵夜誰去買", w:"貼在視窗 2，加入功能", see:"轉盤下方多一張「本週次數」表，誰被抽中就加 1，重新整理還在", p:USE("宵夜誰去買") + "選項改成四個室友：小安、阿哲、小葉、阿凱，" + NOOLD + "轉盤下方加一張「本週次數」表，每個人被抽中一次就加 1，次數也存在瀏覽器裡，重新整理還在；表的下方放一顆「清空次數」按鈕。" + END},
+   {n:"實作 14　自己做：反應力小遊戲（視窗 1 規劃）", w:"貼在新開的視窗 1（新的一般對話）", see:"AI 問你 3 題，問完整理成一段需求描述", p:"你是一位擅長做網頁小遊戲的助手，專門幫一般人做可以跟朋友比賽的小遊戲。使用的人是一般人，他們沒有寫過程式。接下來我們要一起規劃一個「反應力小遊戲」：畫面上會隨機出現方塊，30 秒內點到越多，分數越高。做出來的成果是一個 index.html 網頁檔，繁體中文，手機和電腦都能用。請你自己判斷最需要問我哪些事，一題一題問我，一共問 3 題，每題提供數字選項讓我輸入數字。三題都問完之前，不要寫任何程式碼。問完後，請把我的回答整理成一段完整的需求描述。"},
+   {n:"實作 14　自己做：反應力小遊戲（視窗 2 做出來）", w:"貼在新開的視窗 2（新的 Canvas 對話）", see:"畫面出現方塊和倒數，點到方塊會加分", p:"請依照下面這段需求，做出這個反應力小遊戲，一個 index.html，不使用外部資源，繁體中文，手機和電腦都能用。不要使用 alert、confirm、prompt 跳窗。\n（在這一行下面，貼上視窗 1 整理好的需求描述）"}]},
+ {id:"e8", t:"回家延伸", sub:"轉盤再加兩樣", lead:"課堂做完的轉盤，回家可以再加這幾樣，貼在同一個轉盤的對話後面。", items:[
+   {n:"回家延伸 1　最近抽中紀錄", w:"貼在視窗 2，接在轉盤的對話後面", see:"轉盤旁邊多一個「最近抽中」清單，最新的在最上面，最多 5 筆", p:"請加一個「最近抽中」清單：電腦上放在轉盤右邊，手機上放在按鈕下方，顯示最近 5 次結果，最新的在最上面。" + END},
+   {n:"回家延伸 2　抽過的不再抽", w:"貼在視窗 2，接在轉盤的對話後面", see:"勾「抽過的移除」，抽中的那一格從轉盤拿掉；只剩一格時，按鈕變成「全部抽完，重新開始」", p:"請在「開始轉」旁加一個勾選框「抽過的移除」。勾起來時，轉盤停下、慶祝完之後，抽中的那一格從轉盤移除；只剩 1 格時，按鈕改成「全部抽完，重新開始」，按下恢復全部選項。" + END}]}
+];
+
+const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const app = document.getElementById("app"), nav = document.getElementById("nav");
+let html = "", links = "";
+EPS.forEach(e => {
+  links += `<a href="#${e.id}">${esc(e.t.split("　")[0])}</a>`;
+  html += `<section id="${e.id}"><h2>${esc(e.t)}<small>${esc(e.sub)}</small></h2><p class="lead">${esc(e.lead)}</p>`;
+  if (e.table) {
+    const hd = e.tableHead || ["PARTS　英文與中文", "要交代什麼"];
+    html += `<table><tr><th>${hd[0]}</th><th>${hd[1]}</th></tr>` + e.table.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("") + `</table>`;
+  }
+  e.items.forEach((it, i) => {
+    html += `<div class="p"><h3>${esc(it.n)}</h3><div class="where">${esc(it.w)}</div><pre>${esc(it.p)}</pre><div class="bar"><span class="see">做完會看到：${esc(it.see)}</span><button class="cp" type="button" data-e="${e.id}" data-i="${i}">複製</button></div></div>`;
+  });
+  html += `</section>`;
+});
+links += `<a href="#play">試玩區</a><a href="#help">卡關怎麼辦</a>`;
+app.innerHTML = html; nav.innerHTML = links;
+
+function copyText(t) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+  return new Promise((ok, no) => {
+    const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0";
+    document.body.appendChild(a); a.select();
+    try { document.execCommand("copy") ? ok() : no(); } catch (x) { no(x); } a.remove();
+  });
+}
+app.addEventListener("click", ev => {
+  const b = ev.target.closest("button.cp"); if (!b) return;
+  const e = EPS.find(x => x.id === b.dataset.e), it = e.items[+b.dataset.i];
+  copyText(it.p).then(() => { b.textContent = "已複製"; b.classList.add("ok"); }, () => { b.textContent = "請自己選取複製"; })
+    .finally(() => setTimeout(() => { b.textContent = "複製"; b.classList.remove("ok"); }, 1800));
+});
+</script>
+</body>
+</html>

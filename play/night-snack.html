@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>宵夜誰去買</title>
+  <style>
+    /* =========================================
+       1. 全域與深色背景版面設定
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #020617;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* =========================================
+       2. 標題區塊樣式
+       ========================================= */
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 32px;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    /* =========================================
+       3. 轉盤外框與上方固定指針樣式
+       ========================================= */
+    .wheel-container {
+      position: relative;
+      width: 360px;
+      height: 360px;
+      max-width: 90vw;
+      max-height: 90vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    /* 轉盤正上方朝下的白色三角形指針 */
+    .pointer {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 28px solid #ffffff;
+      z-index: 10;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+    }
+
+    /* 圓形轉盤畫布 */
+    canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 6px solid #1e293b;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      display: block;
+      transition: transform 4s cubic-bezier(0.15, 0.85, 0.25, 1);
+    }
+
+    /* =========================================
+       4. 底部結果顯示與「開始轉」按鈕樣式
+       ========================================= */
+    .result-text {
+      min-height: 2rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: 1px;
+      color: #FFC145;
+      text-align: center;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .spin-btn {
+      background-color: #FF6B6B;
+      color: #ffffff;
+      border: none;
+      border-radius: 9999px;
+      padding: 16px 48px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .spin-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-2px);
+    }
+
+    .spin-btn:active {
+      transform: translateY(1px);
+    }
+
+    .spin-btn:disabled {
+      background-color: #64748b;
+      opacity: 0.75;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .edit-btn {
+      background-color: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 9999px;
+      padding: 10px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .edit-btn:hover {
+      background-color: #334155;
+    }
+
+    .edit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* =========================================
+       4.2 編輯選項面板樣式
+       ========================================= */
+    .edit-panel {
+      display: none;
+      width: 100%;
+      max-width: 360px;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .edit-panel.open {
+      display: block;
+    }
+
+    .edit-textarea {
+      width: 100%;
+      height: 170px;
+      background-color: #020617;
+      color: #ffffff;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+
+    .edit-textarea:focus {
+      border-color: #4EA8DE;
+    }
+
+    .edit-error {
+      min-height: 1.4rem;
+      color: #FF6B6B;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .edit-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .panel-btn {
+      flex: 1;
+      padding: 10px 0;
+      border: none;
+      border-radius: 9999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .panel-btn:hover {
+      opacity: 0.9;
+    }
+
+    .apply-btn {
+      background-color: #2EC4B6;
+      color: #020617;
+    }
+
+    .cancel-btn {
+      background-color: #334155;
+      color: #ffffff;
+    }
+
+    /* =========================================
+       4.3 本週次數統計表與清空次數按鈕樣式
+       ========================================= */
+    .stats-section {
+      width: 100%;
+      max-width: 360px;
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stats-card {
+      width: 100%;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .stats-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-align: center;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .stats-table th {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-bottom: 1px solid #334155;
+      text-align: left;
+    }
+
+    .stats-table th:last-child {
+      text-align: right;
+    }
+
+    .stats-table td {
+      padding: 10px 12px;
+      font-size: 1rem;
+      border-bottom: 1px solid #1e293b;
+      color: #f8fafc;
+    }
+
+    .stats-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .stats-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: #FFC145;
+    }
+
+    .clear-counts-btn {
+      margin-top: 14px;
+      background-color: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 9999px;
+      padding: 10px 28px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .clear-counts-btn:hover {
+      background-color: #334155;
+    }
+
+    .clear-counts-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* =========================================
+       4.5 慶祝特效（彩色紙片與中央放大文字）
+       ========================================= */
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none; /* 不擋住後面按鈕點擊 */
+      z-index: 40;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .celebration-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      font-size: 4rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.85), 0 0 20px rgba(255, 193, 69, 0.8);
+      pointer-events: none; /* 不擋住後面按鈕點擊 */
+      z-index: 50;
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+      white-space: nowrap;
+    }
+
+    .celebration-popup.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 畫面標題 -->
+  <h1>宵夜誰去買</h1>
+
+  <!-- 轉盤主體與上方指針 -->
+  <div class="wheel-container">
+    <div class="pointer"></div>
+    <canvas id="wheelCanvas" width="360" height="360"></canvas>
+  </div>
+
+  <!-- 抽籤結果顯示區 -->
+  <div class="result-text" id="resultText"></div>
+
+  <!-- 操作按鈕 -->
+  <div class="btn-group">
+    <button class="spin-btn" id="spinBtn">開始轉</button>
+    <button class="edit-btn" id="editBtn">編輯選項</button>
+  </div>
+
+  <!-- 編輯選項面板 -->
+  <div class="edit-panel" id="editPanel">
+    <textarea class="edit-textarea" id="optionsTextarea" placeholder="一行一個選項"></textarea>
+    <div class="edit-error" id="editError"></div>
+    <div class="edit-actions">
+      <button class="panel-btn apply-btn" id="applyBtn">套用</button>
+      <button class="panel-btn cancel-btn" id="cancelBtn">取消</button>
+    </div>
+  </div>
+
+  <!-- 本週次數表與清空次數按鈕 -->
+  <div class="stats-section">
+    <div class="stats-card">
+      <div class="stats-title">本週次數</div>
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>室友</th>
+            <th>次數</th>
+          </tr>
+        </thead>
+        <tbody id="weeklyStatsBody"></tbody>
+      </table>
+    </div>
+    <button class="clear-counts-btn" id="clearCountsBtn">清空次數</button>
+  </div>
+
+  <!-- 慶祝效果專用畫布與中央大字 -->
+  <canvas id="confettiCanvas"></canvas>
+  <div class="celebration-popup" id="celebrationPopup"></div>
+
+  <script>
+    /* =========================================
+       5. 轉盤資料設定區
+       ========================================= */
+    const paletteColors = [
+      "#FF6B6B",
+      "#FFC145",
+      "#2EC4B6",
+      "#4EA8DE",
+      "#9D4EDD",
+      "#FF8C42"
+    ];
+
+    let options = [
+      { label: "小安", color: "#FF6B6B" },
+      { label: "阿哲", color: "#FFC145" },
+      { label: "小葉", color: "#2EC4B6" },
+      { label: "阿凱", color: "#4EA8DE" }
+    ];
+
+    const WEEKLY_COUNTS_KEY = "supperWeeklyCounts";
+    const SUPPER_OPTIONS_KEY = "supperWheelOptions";
+    let weeklyCounts = {};
+
+    /* =========================================
+       5.5 本週次數存取與表格渲染
+       ========================================= */
+    function saveWeeklyCounts() {
+      try {
+        localStorage.setItem(WEEKLY_COUNTS_KEY, JSON.stringify(weeklyCounts));
+      } catch (e) {
+        // 安靜略過
+      }
+    }
+
+    function renderWeeklyTable() {
+      const tbody = document.getElementById("weeklyStatsBody");
+      tbody.innerHTML = "";
+
+      options.forEach((item) => {
+        const count = typeof weeklyCounts[item.label] === "number" ? weeklyCounts[item.label] : 0;
+        const tr = document.createElement("tr");
+
+        const nameTd = document.createElement("td");
+        nameTd.textContent = item.label;
+
+        const countTd = document.createElement("td");
+        countTd.textContent = `${count} 次`;
+
+        tr.appendChild(nameTd);
+        tr.appendChild(countTd);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function clearWeeklyCounts() {
+      weeklyCounts = {};
+      options.forEach((item) => {
+        weeklyCounts[item.label] = 0;
+      });
+      saveWeeklyCounts();
+      renderWeeklyTable();
+    }
+
+    /* =========================================
+       6. 繪製圓形轉盤
+       ========================================= */
+    function drawWheel() {
+      const canvas = document.getElementById("wheelCanvas");
+      const ctx = canvas.getContext("2d");
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
+      const radius = canvas.width / 2;
+      const sliceAngle = (2 * Math.PI) / options.length;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // 從正上方 (-90度) 開始順時針繪製各扇形
+      const startOffset = -Math.PI / 2;
+
+      options.forEach((item, index) => {
+        const startAngle = startOffset + index * sliceAngle;
+        const endAngle = startAngle + sliceAngle;
+
+        // 畫扇形底色
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = item.color;
+        ctx.fill();
+
+        // 畫扇形分隔線
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#020617";
+        ctx.stroke();
+
+        // 畫白色選項文字（依目前旋轉角度反向校正，讓文字保持正向且由左往右）
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        const midAngle = startAngle + sliceAngle / 2;
+        const textRadius = radius * 0.62;
+        ctx.translate(Math.cos(midAngle) * textRadius, Math.sin(midAngle) * textRadius);
+        ctx.rotate((-currentRotation * Math.PI) / 180);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 20px sans-serif";
+        ctx.fillText(item.label, 0, 0, radius * 0.65);
+        ctx.restore();
+      });
+
+      // 畫轉盤中心小圓點裝飾
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, 18, 0, 2 * Math.PI);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#020617";
+      ctx.stroke();
+    }
+
+    /* =========================================
+       7. 轉盤旋轉控制與結果計算
+       ========================================= */
+    let currentRotation = 0; // 累積旋轉角度
+    let isSpinning = false;  // 是否正在旋轉中
+
+    function spinWheel() {
+      if (isSpinning) return;
+
+      const canvas = document.getElementById("wheelCanvas");
+      const spinBtn = document.getElementById("spinBtn");
+      const editBtn = document.getElementById("editBtn");
+      const resultText = document.getElementById("resultText");
+
+      isSpinning = true;
+      spinBtn.disabled = true;
+      editBtn.disabled = true;
+      spinBtn.textContent = "轉動中…";
+      resultText.textContent = "";
+
+      // 隨機決定目標格子索引
+      const targetIndex = Math.floor(Math.random() * options.length);
+      const sliceDeg = 360 / options.length; // 每格角度
+
+      // 計算該格中心對準正上方指針 (0度) 所需的目標餘數角度
+      const targetRemainder = (360 - (targetIndex + 0.5) * sliceDeg + 360) % 360;
+      const currentRemainder = currentRotation % 360;
+
+      // 計算還需要補多少角度才能對齊該格正中間
+      let deltaAngle = targetRemainder - currentRemainder;
+      if (deltaAngle < 0) {
+        deltaAngle += 360;
+      }
+
+      // 隨機至少轉 5 圈 (5 ~ 8 圈)
+      const extraSpins = (5 + Math.floor(Math.random() * 4)) * 360;
+      currentRotation += extraSpins + deltaAngle;
+
+      // 套用平滑減速旋轉動畫 (4秒)
+      canvas.style.transition = "transform 4s cubic-bezier(0.15, 0.85, 0.25, 1)";
+      canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+      // 動畫結束後顯示抽中結果並累加本週次數
+      setTimeout(() => {
+        isSpinning = false;
+        spinBtn.disabled = false;
+        editBtn.disabled = false;
+        spinBtn.textContent = "開始轉";
+        drawWheel();
+        const chosenLabel = options[targetIndex].label;
+        resultText.textContent = `抽中：${chosenLabel}`;
+
+        weeklyCounts[chosenLabel] = (weeklyCounts[chosenLabel] || 0) + 1;
+        saveWeeklyCounts();
+        renderWeeklyTable();
+
+        triggerCelebration(chosenLabel);
+      }, 4000);
+    }
+
+    /* =========================================
+       7.5 編輯選項面板控制
+       ========================================= */
+    function openEditPanel() {
+      if (isSpinning) return;
+      const panel = document.getElementById("editPanel");
+      const textarea = document.getElementById("optionsTextarea");
+      const errorBox = document.getElementById("editError");
+
+      textarea.value = options.map((item) => item.label).join("\n");
+      errorBox.textContent = "";
+      panel.classList.add("open");
+    }
+
+    function closeEditPanel() {
+      const panel = document.getElementById("editPanel");
+      const errorBox = document.getElementById("editError");
+      errorBox.textContent = "";
+      panel.classList.remove("open");
+    }
+
+    function applyOptions() {
+      const textarea = document.getElementById("optionsTextarea");
+      const errorBox = document.getElementById("editError");
+      const canvas = document.getElementById("wheelCanvas");
+      const resultText = document.getElementById("resultText");
+
+      // 過濾空白行並最多取前 12 個（2 到 12 個）
+      const lines = textarea.value
+        .split("\n")
+        .map((line) => line.trim())
+        .filter((line) => line.length > 0)
+        .slice(0, 12);
+
+      if (lines.length < 2) {
+        errorBox.textContent = "至少要 2 個選項";
+        return;
+      }
+
+      // 依序循環使用原本六種顏色重新建立選項
+      options = lines.map((label, index) => ({
+        label: label,
+        color: paletteColors[index % paletteColors.length]
+      }));
+
+      // 將選項存進瀏覽器 localStorage，若不允許儲存則安靜略過
+      try {
+        localStorage.setItem(SUPPER_OPTIONS_KEY, JSON.stringify(lines));
+      } catch (e) {
+        // 安靜略過
+      }
+
+      // 重設轉盤角度並重新繪製
+      currentRotation = 0;
+      canvas.style.transition = "none";
+      canvas.style.transform = "rotate(0deg)";
+      resultText.textContent = "";
+
+      drawWheel();
+      renderWeeklyTable();
+      closeEditPanel();
+    }
+
+    /* =========================================
+       8. 慶祝效果（叮聲、紙片動畫、中央大字）
+       ========================================= */
+    let popupTimer = null;
+
+    // 播放清脆的「叮」聲
+    function playDingSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioCtx();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(1046.5, audioCtx.currentTime); // 高音 C6
+        osc.frequency.exponentialRampToValueAtTime(1318.5, audioCtx.currentTime + 0.08); // 滑向 E6 增加清脆感
+
+        gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.8);
+      } catch (e) {
+        // 忽略不支援音訊的環境錯誤
+      }
+    }
+
+    // 灑下彩色紙片動畫
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#FF6B6B", "#FFC145", "#2EC4B6", "#4EA8DE", "#9D4EDD", "#FF8C42", "#ffffff"];
+      const pieces = [];
+
+      for (let i = 0; i < 90; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height * 0.5 - 20,
+          w: Math.random() * 10 + 6,
+          h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: Math.random() * 4 + 3,
+          angle: Math.random() * 360,
+          vAngle: (Math.random() - 0.5) * 10
+        });
+      }
+
+      let frameId;
+      function update() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let activeCount = 0;
+
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.vAngle;
+
+          if (p.y < canvas.height + 20) {
+            activeCount++;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.angle * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        });
+
+        if (activeCount > 0) {
+          frameId = requestAnimationFrame(update);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          cancelAnimationFrame(frameId);
+        }
+      }
+
+      update();
+    }
+
+    // 整合觸發慶祝效果
+    function triggerCelebration(label) {
+      playDingSound();
+      launchConfetti();
+
+      const popup = document.getElementById("celebrationPopup");
+      popup.textContent = `${label}！`;
+      popup.classList.add("show");
+
+      if (popupTimer) clearTimeout(popupTimer);
+      popupTimer = setTimeout(() => {
+        popup.classList.remove("show");
+      }, 2000);
+    }
+
+    // 網頁載入完成後繪製轉盤、載入本週次數並綁定按鈕事件
+    window.onload = function () {
+      // 不再使用瀏覽器裡存過的舊選項 (wheelOptions)
+      try {
+        localStorage.removeItem("wheelOptions");
+      } catch (e) {
+        // 安靜略過
+      }
+
+      // 嘗試讀取新版轉盤自訂選項（若有）
+      try {
+        const saved = localStorage.getItem(SUPPER_OPTIONS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            const validLines = parsed
+              .filter((item) => typeof item === "string")
+              .map((line) => line.trim())
+              .filter((line) => line.length > 0)
+              .slice(0, 12);
+            if (validLines.length >= 2) {
+              options = validLines.map((label, index) => ({
+                label: label,
+                color: paletteColors[index % paletteColors.length]
+              }));
+            }
+          }
+        }
+      } catch (e) {
+        // 安靜略過
+      }
+
+      // 讀取瀏覽器儲存的本週次數
+      try {
+        const savedCounts = localStorage.getItem(WEEKLY_COUNTS_KEY);
+        if (savedCounts) {
+          const parsedCounts = JSON.parse(savedCounts);
+          if (parsedCounts && typeof parsedCounts === "object" && !Array.isArray(parsedCounts)) {
+            Object.keys(parsedCounts).forEach((key) => {
+              if (typeof parsedCounts[key] === "number" && parsedCounts[key] >= 0) {
+                weeklyCounts[key] = parsedCounts[key];
+              }
+            });
+          }
+        }
+      } catch (e) {
+        // 安靜略過
+      }
+
+      drawWheel();
+      renderWeeklyTable();
+      document.getElementById("spinBtn").addEventListener("click", spinWheel);
+      document.getElementById("editBtn").addEventListener("click", openEditPanel);
+      document.getElementById("applyBtn").addEventListener("click", applyOptions);
+      document.getElementById("cancelBtn").addEventListener("click", closeEditPanel);
+      document.getElementById("clearCountsBtn").addEventListener("click", clearWeeklyCounts);
+    };
+  </script>
+</body>
+</html>

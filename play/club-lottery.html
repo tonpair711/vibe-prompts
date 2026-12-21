@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社團抽獎</title>
+  <style>
+    /* =========================================
+       1. 全域與深色背景版面設定
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #020617;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* =========================================
+       2. 標題區塊樣式
+       ========================================= */
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 32px;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    /* =========================================
+       3. 轉盤外框與上方固定指針樣式
+       ========================================= */
+    .wheel-container {
+      position: relative;
+      width: 360px;
+      height: 360px;
+      max-width: 90vw;
+      max-height: 90vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    /* 轉盤正上方朝下的白色三角形指針 */
+    .pointer {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 28px solid #ffffff;
+      z-index: 10;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+    }
+
+    /* 圓形轉盤畫布 */
+    canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 6px solid #1e293b;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      display: block;
+      transition: transform 4s cubic-bezier(0.15, 0.85, 0.25, 1);
+    }
+
+    /* =========================================
+       4. 底部結果顯示與「開始轉」按鈕樣式
+       ========================================= */
+    .result-text {
+      min-height: 2rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: 1px;
+      color: #FFC145;
+      text-align: center;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .spin-btn {
+      background-color: #FF6B6B;
+      color: #ffffff;
+      border: none;
+      border-radius: 9999px;
+      padding: 16px 48px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .spin-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-2px);
+    }
+
+    .spin-btn:active {
+      transform: translateY(1px);
+    }
+
+    .spin-btn:disabled {
+      background-color: #64748b;
+      opacity: 0.75;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .edit-btn {
+      background-color: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 9999px;
+      padding: 10px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .edit-btn:hover {
+      background-color: #334155;
+    }
+
+    .edit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* =========================================
+       4.2 編輯選項面板樣式
+       ========================================= */
+    .edit-panel {
+      display: none;
+      width: 100%;
+      max-width: 360px;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .edit-panel.open {
+      display: block;
+    }
+
+    .edit-textarea {
+      width: 100%;
+      height: 170px;
+      background-color: #020617;
+      color: #ffffff;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+
+    .edit-textarea:focus {
+      border-color: #4EA8DE;
+    }
+
+    .edit-error {
+      min-height: 1.4rem;
+      color: #FF6B6B;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .edit-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .panel-btn {
+      flex: 1;
+      padding: 10px 0;
+      border: none;
+      border-radius: 9999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .panel-btn:hover {
+      opacity: 0.9;
+    }
+
+    .apply-btn {
+      background-color: #2EC4B6;
+      color: #020617;
+    }
+
+    .cancel-btn {
+      background-color: #334155;
+      color: #ffffff;
+    }
+
+    /* =========================================
+       4.5 慶祝特效（彩色紙片與中央放大文字）
+       ========================================= */
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none; /* 不擋住後面按鈕點擊 */
+      z-index: 40;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .celebration-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      font-size: 4rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.85), 0 0 20px rgba(255, 193, 69, 0.8);
+      pointer-events: none; /* 不擋住後面按鈕點擊 */
+      z-index: 50;
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+      white-space: nowrap;
+    }
+
+    .celebration-popup.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 畫面標題 -->
+  <h1>社團抽獎</h1>
+
+  <!-- 轉盤主體與上方指針 -->
+  <div class="wheel-container">
+    <div class="pointer"></div>
+    <canvas id="wheelCanvas" width="360" height="360"></canvas>
+  </div>
+
+  <!-- 抽籤結果顯示區 -->
+  <div class="result-text" id="resultText"></div>
+
+  <!-- 操作按鈕 -->
+  <div class="btn-group">
+    <button class="spin-btn" id="spinBtn">開始轉</button>
+    <button class="edit-btn" id="editBtn">編輯選項</button>
+  </div>
+
+  <!-- 編輯選項面板 -->
+  <div class="edit-panel" id="editPanel">
+    <textarea class="edit-textarea" id="optionsTextarea" placeholder="一行一個選項，格式：獎項,數字"></textarea>
+    <div class="edit-error" id="editError"></div>
+    <div class="edit-actions">
+      <button class="panel-btn apply-btn" id="applyBtn">套用</button>
+      <button class="panel-btn cancel-btn" id="cancelBtn">取消</button>
+    </div>
+  </div>
+
+  <!-- 慶祝效果專用畫布與中央大字 -->
+  <canvas id="confettiCanvas"></canvas>
+  <div class="celebration-popup" id="celebrationPopup"></div>
+
+  <script>
+    /* =========================================
+       5. 轉盤資料設定區
+       ========================================= */
+    const paletteColors = [
+      "#FF6B6B",
+      "#FFC145",
+      "#2EC4B6",
+      "#4EA8DE",
+      "#9D4EDD",
+      "#FF8C42"
+    ];
+
+    let options = [
+      { label: "頭獎 藍牙耳機", weight: 1, color: "#FF6B6B" },
+      { label: "二獎 飲料兌換券", weight: 2, color: "#FFC145" },
+      { label: "三獎 文具組", weight: 3, color: "#2EC4B6" },
+      { label: "再轉一次", weight: 2, color: "#4EA8DE" },
+      { label: "銘謝惠顧", weight: 4, color: "#9D4EDD" }
+    ];
+
+    // 解析「獎項,數字」格式，沒寫數字或無效數字則預設為 1
+    function parseOptionLine(line) {
+      const trimmed = line.trim();
+      if (!trimmed) return null;
+      const commaIndex = Math.max(trimmed.lastIndexOf(","), trimmed.lastIndexOf("，"));
+      if (commaIndex === -1) {
+        return { label: trimmed, weight: 1 };
+      }
+      const label = trimmed.slice(0, commaIndex).trim();
+      if (!label) return null;
+      const weightStr = trimmed.slice(commaIndex + 1).trim();
+      const parsed = Number(weightStr);
+      const weight = weightStr !== "" && Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
+      return { label, weight };
+    }
+
+    /* =========================================
+       6. 繪製依權重分配大小的圓形轉盤
+       ========================================= */
+    function drawWheel() {
+      const canvas = document.getElementById("wheelCanvas");
+      const ctx = canvas.getContext("2d");
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
+      const radius = canvas.width / 2;
+      const totalWeight = options.reduce((sum, item) => sum + item.weight, 0);
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // 從正上方 (-90度) 開始順時針繪製各扇形
+      const startOffset = -Math.PI / 2;
+      let accumulatedAngle = 0;
+
+      options.forEach((item) => {
+        const sliceAngle = (item.weight / totalWeight) * 2 * Math.PI;
+        const startAngle = startOffset + accumulatedAngle;
+        const endAngle = startAngle + sliceAngle;
+        accumulatedAngle += sliceAngle;
+
+        // 畫扇形底色
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = item.color;
+        ctx.fill();
+
+        // 畫扇形分隔線
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#020617";
+        ctx.stroke();
+
+        // 計算文字排版：依扇形角度自動選擇單行或雙行與最適合字體大小，確保不超出格子
+        const halfAngle = sliceAngle / 2;
+        const innerR = 26;
+        const outerR = radius - 12;
+        const edgePad = 4;
+
+        // 產生候選分行方式：單行、依空白分兩行、依字數平均分兩行
+        const candidates = [[item.label]];
+        const mid = item.label.length / 2;
+        let bestSpaceIdx = -1;
+        let bestSpaceDist = Infinity;
+        for (let i = 1; i < item.label.length - 1; i++) {
+          if (item.label[i] === " " || item.label[i] === "　") {
+            const dist = Math.abs(i - mid);
+            if (dist < bestSpaceDist) {
+              bestSpaceDist = dist;
+              bestSpaceIdx = i;
+            }
+          }
+        }
+        if (bestSpaceIdx !== -1) {
+          const line1 = item.label.slice(0, bestSpaceIdx).trim();
+          const line2 = item.label.slice(bestSpaceIdx + 1).trim();
+          if (line1 && line2) candidates.push([line1, line2]);
+        }
+        if (item.label.length >= 4) {
+          const splitAt = Math.ceil(item.label.length / 2);
+          candidates.push([item.label.slice(0, splitAt), item.label.slice(splitAt)]);
+        }
+
+        let bestLayout = null;
+        for (let fontSize = 20; fontSize >= 8; fontSize--) {
+          ctx.font = `bold ${fontSize}px sans-serif`;
+          const lineHeight = fontSize * 1.18;
+
+          for (const lines of candidates) {
+            const totalHeight = lines.length === 1 ? fontSize : fontSize + lineHeight;
+            const halfH = totalHeight / 2;
+            const minX = Math.max(
+              innerR,
+              halfAngle < Math.PI / 2
+                ? (halfH * Math.cos(halfAngle) + edgePad) / Math.sin(halfAngle)
+                : innerR
+            );
+            const maxX = Math.sqrt(Math.max(0, outerR * outerR - halfH * halfH));
+            const availW = maxX - minX;
+
+            if (availW <= 0) continue;
+
+            const maxLineWidth = Math.max(...lines.map((line) => ctx.measureText(line).width));
+            if (maxLineWidth <= availW) {
+              bestLayout = {
+                lines,
+                fontSize,
+                lineHeight,
+                xCenter: (minX + maxX) / 2,
+                availW
+              };
+              break;
+            }
+          }
+          if (bestLayout) break;
+        }
+
+        // 若格子極窄，仍以最小字體限制在安全寬度內
+        if (!bestLayout) {
+          const fallbackLines = candidates[1] || candidates[0];
+          const fontSize = 8;
+          const lineHeight = fontSize * 1.18;
+          const halfH = (fallbackLines.length === 1 ? fontSize : fontSize + lineHeight) / 2;
+          const minX = Math.max(
+            innerR,
+            halfAngle < Math.PI / 2
+              ? (halfH * Math.cos(halfAngle) + edgePad) / Math.sin(halfAngle)
+              : innerR
+          );
+          const maxX = Math.sqrt(Math.max(0, outerR * outerR - halfH * halfH));
+          const safeMinX = Math.min(minX, outerR - 12);
+          bestLayout = {
+            lines: fallbackLines,
+            fontSize,
+            lineHeight,
+            xCenter: (safeMinX + maxX) / 2,
+            availW: Math.max(12, maxX - safeMinX)
+          };
+        }
+
+        // 畫白色選項文字（沿扇形方向排列，左半邊自動翻轉 180 度避免上下顛倒）
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        const midAngle = startAngle + sliceAngle / 2;
+        const screenAngle = midAngle + (currentRotation * Math.PI) / 180;
+        const isLeftHalf = Math.cos(screenAngle) < 0;
+        ctx.rotate(isLeftHalf ? midAngle + Math.PI : midAngle);
+        const drawX = isLeftHalf ? -bestLayout.xCenter : bestLayout.xCenter;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `bold ${bestLayout.fontSize}px sans-serif`;
+
+        if (bestLayout.lines.length === 1) {
+          ctx.fillText(bestLayout.lines[0], drawX, 0, bestLayout.availW);
+        } else {
+          ctx.fillText(bestLayout.lines[0], drawX, -bestLayout.lineHeight / 2, bestLayout.availW);
+          ctx.fillText(bestLayout.lines[1], drawX, bestLayout.lineHeight / 2, bestLayout.availW);
+        }
+        ctx.restore();
+      });
+
+      // 畫轉盤中心小圓點裝飾
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, 18, 0, 2 * Math.PI);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#020617";
+      ctx.stroke();
+    }
+
+    /* =========================================
+       7. 轉盤旋轉控制與結果計算
+       ========================================= */
+    let currentRotation = 0; // 累積旋轉角度
+    let isSpinning = false;  // 是否正在旋轉中
+
+    function spinWheel() {
+      if (isSpinning) return;
+
+      const canvas = document.getElementById("wheelCanvas");
+      const spinBtn = document.getElementById("spinBtn");
+      const editBtn = document.getElementById("editBtn");
+      const resultText = document.getElementById("resultText");
+
+      isSpinning = true;
+      spinBtn.disabled = true;
+      editBtn.disabled = true;
+      spinBtn.textContent = "轉動中…";
+      resultText.textContent = "";
+
+      // 依權重隨機決定目標格子索引
+      const totalWeight = options.reduce((sum, item) => sum + item.weight, 0);
+      const rand = Math.random() * totalWeight;
+      let targetIndex = options.length - 1;
+      let accWeight = 0;
+      for (let i = 0; i < options.length; i++) {
+        accWeight += options[i].weight;
+        if (rand < accWeight) {
+          targetIndex = i;
+          break;
+        }
+      }
+
+      // 計算目標格子的起始角度與中心角度
+      let startDeg = 0;
+      for (let i = 0; i < targetIndex; i++) {
+        startDeg += (options[i].weight / totalWeight) * 360;
+      }
+      const sliceDeg = (options[targetIndex].weight / totalWeight) * 360;
+      const targetMidDeg = startDeg + sliceDeg / 2;
+
+      // 計算該格中心對準正上方指針 (0度) 所需的目標餘數角度
+      const targetRemainder = (360 - (targetMidDeg % 360)) % 360;
+      const currentRemainder = ((currentRotation % 360) + 360) % 360;
+
+      // 計算還需要補多少角度才能對齊該格正中間
+      let deltaAngle = targetRemainder - currentRemainder;
+      if (deltaAngle < 0) {
+        deltaAngle += 360;
+      }
+
+      // 隨機至少轉 5 圈 (5 ~ 8 圈)
+      const extraSpins = (5 + Math.floor(Math.random() * 4)) * 360;
+      currentRotation += extraSpins + deltaAngle;
+
+      // 套用平滑減速旋轉動畫 (4秒)
+      canvas.style.transition = "transform 4s cubic-bezier(0.15, 0.85, 0.25, 1)";
+      canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+      // 動畫結束後顯示抽中結果
+      setTimeout(() => {
+        isSpinning = false;
+        spinBtn.disabled = false;
+        editBtn.disabled = false;
+        spinBtn.textContent = "開始轉";
+        drawWheel();
+        const chosenLabel = options[targetIndex].label;
+        resultText.textContent = `抽中：${chosenLabel}`;
+        triggerCelebration(chosenLabel);
+      }, 4000);
+    }
+
+    /* =========================================
+       7.5 編輯選項面板控制
+       ========================================= */
+    function openEditPanel() {
+      if (isSpinning) return;
+      const panel = document.getElementById("editPanel");
+      const textarea = document.getElementById("optionsTextarea");
+      const errorBox = document.getElementById("editError");
+
+      textarea.value = options.map((item) => `${item.label},${item.weight}`).join("\n");
+      errorBox.textContent = "";
+      panel.classList.add("open");
+    }
+
+    function closeEditPanel() {
+      const panel = document.getElementById("editPanel");
+      const errorBox = document.getElementById("editError");
+      errorBox.textContent = "";
+      panel.classList.remove("open");
+    }
+
+    function applyOptions() {
+      const textarea = document.getElementById("optionsTextarea");
+      const errorBox = document.getElementById("editError");
+      const canvas = document.getElementById("wheelCanvas");
+      const resultText = document.getElementById("resultText");
+
+      // 解析每行「獎項,數字」，過濾空白行並最多取前 12 個（2 到 12 個）
+      const parsedItems = textarea.value
+        .split("\n")
+        .map(parseOptionLine)
+        .filter((item) => item !== null)
+        .slice(0, 12);
+
+      if (parsedItems.length < 2) {
+        errorBox.textContent = "至少要 2 個選項";
+        return;
+      }
+
+      // 依序循環使用原本六種顏色重新建立選項
+      options = parsedItems.map((item, index) => ({
+        label: item.label,
+        weight: item.weight,
+        color: paletteColors[index % paletteColors.length]
+      }));
+
+      // 使用新的儲存鍵值存進瀏覽器 localStorage，避免與舊選項混用
+      try {
+        localStorage.setItem("clubLotteryOptions", JSON.stringify(parsedItems));
+      } catch (e) {
+        // 安靜略過
+      }
+
+      // 重設轉盤角度並重新繪製
+      currentRotation = 0;
+      canvas.style.transition = "none";
+      canvas.style.transform = "rotate(0deg)";
+      resultText.textContent = "";
+
+      drawWheel();
+      closeEditPanel();
+    }
+
+    /* =========================================
+       8. 慶祝效果（叮聲、紙片動畫、中央大字）
+       ========================================= */
+    let popupTimer = null;
+
+    // 播放清脆的「叮」聲
+    function playDingSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioCtx();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(1046.5, audioCtx.currentTime); // 高音 C6
+        osc.frequency.exponentialRampToValueAtTime(1318.5, audioCtx.currentTime + 0.08); // 滑向 E6 增加清脆感
+
+        gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.8);
+      } catch (e) {
+        // 忽略不支援音訊的環境錯誤
+      }
+    }
+
+    // 灑下彩色紙片動畫
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#FF6B6B", "#FFC145", "#2EC4B6", "#4EA8DE", "#9D4EDD", "#FF8C42", "#ffffff"];
+      const pieces = [];
+
+      for (let i = 0; i < 90; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height * 0.5 - 20,
+          w: Math.random() * 10 + 6,
+          h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: Math.random() * 4 + 3,
+          angle: Math.random() * 360,
+          vAngle: (Math.random() - 0.5) * 10
+        });
+      }
+
+      let frameId;
+      function update() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let activeCount = 0;
+
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.vAngle;
+
+          if (p.y < canvas.height + 20) {
+            activeCount++;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.angle * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        });
+
+        if (activeCount > 0) {
+          frameId = requestAnimationFrame(update);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          cancelAnimationFrame(frameId);
+        }
+      }
+
+      update();
+    }
+
+    // 整合觸發慶祝效果
+    function triggerCelebration(label) {
+      playDingSound();
+      launchConfetti();
+
+      const popup = document.getElementById("celebrationPopup");
+      popup.textContent = `${label}！`;
+      popup.classList.add("show");
+
+      if (popupTimer) clearTimeout(popupTimer);
+      popupTimer = setTimeout(() => {
+        popup.classList.remove("show");
+      }, 2000);
+    }
+
+    // 網頁載入完成後繪製轉盤並綁定按鈕事件
+    window.onload = function () {
+      // 僅讀取新版「社團抽獎」儲存的選項，不再使用瀏覽器裡舊的選項
+      try {
+        const saved = localStorage.getItem("clubLotteryOptions");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            const validItems = parsed
+              .filter(
+                (item) =>
+                  item &&
+                  typeof item.label === "string" &&
+                  item.label.trim().length > 0 &&
+                  typeof item.weight === "number" &&
+                  Number.isFinite(item.weight) &&
+                  item.weight > 0
+              )
+              .map((item) => ({
+                label: item.label.trim(),
+                weight: item.weight
+              }))
+              .slice(0, 12);
+            if (validItems.length >= 2) {
+              options = validItems.map((item, index) => ({
+                label: item.label,
+                weight: item.weight,
+                color: paletteColors[index % paletteColors.length]
+              }));
+            }
+          }
+        }
+      } catch (e) {
+        // 安靜略過
+      }
+
+      drawWheel();
+      document.getElementById("spinBtn").addEventListener("click", spinWheel);
+      document.getElementById("editBtn").addEventListener("click", openEditPanel);
+      document.getElementById("applyBtn").addEventListener("click", applyOptions);
+      document.getElementById("cancelBtn").addEventListener("click", closeEditPanel);
+    };
+  </script>
+</body>
+</html>

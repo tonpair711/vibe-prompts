@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用說的做一個每日出缺席登記｜31 段指令一鍵複製｜問問阿嬸</title>
+<meta name="description" content="問問阿嬸影片「用說的，做一個每日出缺席登記」用到的 31 段提示詞，一鍵複製貼給 Gemini，從空白做到能點名、算遲到、一鍵產生缺曠摘要。">
+<meta name="robots" content="index,follow">
+<style>
+  :root{--bg:#fbf6ec;--card:#fff;--ink:#2b2418;--sub:#6b5f4c;--line:#e6dcc8;--red:#d93a52;--blue:#1d4f91;--code:#f3ecdd}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{background:var(--red);color:#fff;padding:28px 20px 24px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  header .wrap{padding:0}
+  h1{margin:0 0 6px;font-size:26px;line-height:1.35}
+  header p{margin:0;opacity:.95}
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+  nav a{flex:none;text-decoration:none;color:var(--blue);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px}
+  section{margin:30px 0}
+  h2{font-size:21px;margin:0 0 4px;color:var(--blue)}
+  h2 small{font-weight:400;color:var(--sub);font-size:14px;margin-left:6px}
+  .lead{color:var(--sub);margin:0 0 14px}
+  .tip{background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:8px;padding:14px 16px;margin:18px 0}
+  .tip ul{margin:6px 0 0;padding-left:20px}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+  .p h3{margin:0;padding:12px 16px 0;font-size:17px}
+  .where{padding:2px 16px 8px;color:var(--sub);font-size:13.5px}
+  pre{margin:0;padding:14px 16px;background:var(--code);white-space:pre-wrap;word-break:break-word;font:15px/1.7 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;border-top:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .see{color:var(--sub);font-size:14px;flex:1;min-width:160px}
+  button.cp{background:var(--red);color:#fff;border:0;border-radius:8px;padding:9px 20px;font:inherit;font-size:15px;cursor:pointer;min-width:110px}
+  button.cp:hover{filter:brightness(1.07)}
+  button.cp.ok{background:#2a8a55}
+  table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:15px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:#f3ecdd}
+  .play{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .play a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+  .play a b{display:block;color:var(--blue);margin-bottom:2px}
+  .play a span{color:var(--sub);font-size:14px}
+  footer{padding:30px 0 50px;color:var(--sub);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>用說的，做一個每日出缺席登記</h1>
+  <p>影片裡的 31 段指令都在這裡，按「複製」，貼給 Gemini 就能用。</p>
+</div></header>
+<main class="wrap">
+  <div class="tip"><b>怎麼用</b>
+    <ul>
+      <li>按「複製」，整段一次貼給 AI，不要一行一行分開貼。</li>
+      <li>實作 1 到 3 貼在視窗 1（一般對話）；實作 4 起在視窗 2，選 Canvas，後面全部貼在同一個 Canvas 對話裡，不要每做一步就開新的。</li>
+      <li>一次只貼一段，等 AI 做完、你試過沒問題，再貼下一段。</li>
+      <li>AI 每次大約要 1 到 3 分鐘，畫面還在變，就代表還在做，不用再按一次。</li>
+      <li>想從頭看做法：回到影片，一段一段對照。</li>
+    </ul>
+  </div>
+  <div class="p" id="p0"><h3>實作 1　指定角色，先不要動手</h3>
+    <div class="where">貼在：貼在視窗 1（一般對話，不選 Canvas）</div>
+    <pre id="t0">你是一位擅長做網頁小工具的助手(P)，專門幫導師減少每天重複的班級管理工作(A)。使用的人是教師，他們不是資訊背景，對程式語言較不熟練(R)。接下來我們要一起規劃一個「出缺席登記」(T)，做出來的成果是一個 index.html 網頁檔，繁體中文，在電腦上用，每位同學一列，右邊有「準時」「遲到」「請假」「未到」四顆按鈕(S)。現在只負責聽我說：不要寫任何程式碼、不要做出網頁，等我說「開始做」才動手。請只回答「了解」。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t0">複製</button></div></div>
+  <div class="p" id="p1"><h3>實作 2　請 AI 一題一題反問</h3>
+    <div class="where">貼在：貼在視窗 1，接在實作 1 後面</div>
+    <pre id="t1">請幫我規劃一個給教師使用的「出缺席登記」網頁小程式，每天早上在電腦上快速點一點就記好全班的到校狀況。我已經確定要記錄：準時到校、遲到（要記幾點幾分到校）、請假（要分事假、病假、公假、喪假或其他）。請你自己判斷還有哪些事最需要問我，一題一題問我，一共問 5 題，每題提供數字選項讓我輸入數字。現在只負責提問：不要寫任何程式碼、不要做出網頁，也不要先給範例或答案。每次只問一題，等我回答完才問下一題，五題都問完之前不要做任何事。請先問我第一個問題。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t1">複製</button></div></div>
+  <div class="p" id="p2"><h3>實作 3　整理成一段需求描述</h3>
+    <div class="where">貼在：貼在視窗 1，五題都答完之後</div>
+    <pre id="t2">請根據我剛才回答的所有選項，整理出一段完整的繁體中文需求描述，方便我後續拿去做這個出缺席登記網頁。這一步只整理文字，不要寫任何程式碼，也不要做出網頁。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t2">複製</button></div></div>
+  <div class="p" id="p3"><h3>實作 4　視窗 2 也先指定角色，先不要產生任何程式</h3>
+    <div class="where">貼在：貼在視窗 2（新對話，工具選 Canvas）</div>
+    <pre id="t3">你是一位擅長做網頁小工具的助手(P)，專門幫導師減少每天重複的班級管理工作(A)。使用的人是教師，他們不是資訊背景，對程式語言較不熟練(R)。接下來我們要一起規劃一個「出缺席登記」(T)，做出來的成果是一個 index.html 網頁檔，繁體中文，在電腦上用，每位同學一列，右邊有「準時」「遲到」「請假」「未到」四顆按鈕(S)。現在只負責聽我說：不要寫任何程式碼、不要做出網頁，等我說「開始做」才動手。請只回答「了解」。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t3">複製</button></div></div>
+  <div class="p" id="p4"><h3>實作 5　設定風格，先做出畫面</h3>
+    <div class="where">貼在：設定風格(UI)｜貼在同一個 Canvas 對話</div>
+    <pre id="t4">請做一個「每日出缺席登記」(T)，一個 index.html，不使用外部資源，繁體中文，在電腦上用(S)。
+暖紙風格：底色 #FBF6EE，文字 #3B2B20，白色圓角卡片，字要大。上方標題「每日出缺席登記」，右邊一個日期欄位。下面一張卡片列出 10 位學生，每列左邊是座號與姓名：01 王小明、02 李小華、03 陳小美、04 林大雄、05 黃小芬、06 張小傑、07 吳小玲、08 蔡小豪、09 鄭小雯、10 許小安；右邊四顆按鈕「準時」「遲到」「請假」「未到」，預設「準時」亮著，用 #3F6B4F 底白字(S)。
+不要使用 alert、confirm、prompt 跳窗；程式保持精簡，分區寫清楚，每區用註解寫負責什麼。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t4">複製</button></div></div>
+  <div class="p" id="p5"><h3>實作 6　點一下，換成遲到、請假或未到</h3>
+    <div class="where">貼在：加入功能(UX)｜貼在同一個 Canvas 對話</div>
+    <pre id="t5">請加上點名功能：每位學生的四顆按鈕，點哪一顆，哪一顆就亮起，其他變回灰色。亮起時用該狀態的顏色當底、白字：準時 #3F6B4F、遲到 #B7791F、請假 #3E5C76、未到 #C2410C。同一位學生同時只能有一個狀態。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t5">複製</button></div></div>
+  <div class="p" id="p6"><h3>實作 7　遲到要記幾分鐘</h3>
+    <div class="where">貼在：加入功能(UX)｜貼在同一個 Canvas 對話</div>
+    <pre id="t6">請加上遲到分鐘：點某位學生的「遲到」後，那一列下方展開一排快速按鈕「5 分」「10 分」「15 分」「30 分」，旁邊有一個數字輸入框可以自己填分鐘。選了之後，該列的遲到按鈕改寫成「遲到 10 分」（依分鐘）。改成別的狀態時，這排按鈕收起來。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t6">複製</button></div></div>
+  <div class="p" id="p7"><h3>實作 8　請假要選假別</h3>
+    <div class="where">貼在：加入功能(UX)｜貼在同一個 Canvas 對話</div>
+    <pre id="t7">請加上請假假別：點某位學生的「請假」後，那一列下方展開一排選項「事假」「病假」「公假」「喪假」「其他」，選了之後，該列的請假按鈕改寫成「請假：病假」（依假別）。改成別的狀態時，這排選項收起來。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t7">複製</button></div></div>
+  <div class="p" id="p8"><h3>實作 9　異常的同學可以寫備註</h3>
+    <div class="where">貼在：加入功能(UX)｜貼在同一個 Canvas 對話</div>
+    <pre id="t8">請加上備註：學生是遲到、請假或未到時，那一列出現一個短文字框，提示文字「備註（例如：已電聯家長）」；準時時不顯示。備註跟著該學生當天的狀態一起保存。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t8">複製</button></div></div>
+  <div class="p" id="p9"><h3>實作 10　頂端即時統計</h3>
+    <div class="where">貼在：加入功能(UX)｜貼在同一個 Canvas 對話</div>
+    <pre id="t9">請在標題下面加一排即時統計：「應到 10 人」「準時 10」「遲到 0」「請假 0」「未到 0」，用四種狀態的顏色標出，學生改狀態時數字馬上更新。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t9">複製</button></div></div>
+  <div class="p" id="p10"><h3>修正 11　試用修正，加上今天日期與目前時間</h3>
+    <div class="where">貼在：試用修正｜貼在同一個 Canvas 對話</div>
+    <pre id="t10">請在標題右邊加上今天的日期與星期（例如 2026 年 11 月 18 日 星期三），旁邊是每秒跳動的目前時間（例如 08:25:13）。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t10">複製</button></div></div>
+  <div class="p" id="p11"><h3>修正 12　試用修正，遲到改記幾點幾分到校，自動算遲到幾分鐘</h3>
+    <div class="where">貼在：試用修正｜貼在同一個 Canvas 對話</div>
+    <pre id="t11">請把遲到改成記「幾點幾分到校」：頂端加「準時到校時間」欄位，預設 08:20，可自己改。點「遲到」後，那一列下方原本的分鐘按鈕改成一個時間欄位（提示文字「幾點到校」）和一顆「現在」按鈕，按「現在」帶入目前時間。填好後算出比準時到校時間晚幾分鐘，按鈕改寫成「遲到 08:25（5 分）」；晚 20 分鐘以上，按鈕下方用小字提示「已達 20 分鐘，依校規算曠課」。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t11">複製</button></div></div>
+  <div class="p" id="p12"><h3>實作 13　依日期存檔，可補登</h3>
+    <div class="where">貼在：反饋防呆(UX)｜貼在同一個 Canvas 對話</div>
+    <pre id="t12">請加上依日期存檔：右上角日期欄位預設今天；選到沒點過名的日期，全班就是全新的「準時」；回到點過的日期，之前的狀態、分鐘、假別、備註都要還在。所有紀錄即時存進這台電腦的瀏覽器（localStorage），按 F5 也不會不見。如果瀏覽器不讓儲存，請安靜略過，不要出現錯誤，也不要跳窗。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t12">複製</button></div></div>
+  <div class="p" id="p13"><h3>實作 14　每位學生的累計統計</h3>
+    <div class="where">貼在：加入功能(UX)｜貼在同一個 Canvas 對話</div>
+    <pre id="t13">請加上累計統計：畫面上放一顆「累計統計」按鈕，按下後在畫面中間跳出一個視窗，用表格列出每位學生，欄位是「座號」「姓名」「遲到次數」「事假」「病假」「公假」「喪假」「其他」「未到」，數字是所有已記錄日期的加總。視窗有「關閉」按鈕。視窗畫在頁面裡，不要用跳窗。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t13">複製</button></div></div>
+  <div class="p" id="p14"><h3>實作 15　一鍵產生當日缺曠摘要</h3>
+    <div class="where">貼在：加入功能(UX)｜貼在同一個 Canvas 對話</div>
+    <pre id="t14">請加上摘要：畫面上放一顆醒目的「一鍵複製當日缺曠摘要」按鈕，按下後跳出畫面內的視窗，文字框裡是排好的純文字：第一行日期；第二行「應到 10 人，實到 9 人」；接著依序「遲到：01 王小明（08:25 到校，遲到 5 分鐘）備註」「請假：02 李小華（病假）備註」「未到：03 陳小美 備註」，沒有人的類別整行省略。同時嘗試複製到剪貼簿，成功顯示「已複製」，被瀏覽器擋住就顯示「請手動全選複製」。視窗有「關閉」按鈕。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t14">複製</button></div></div>
+  <div class="p" id="p15"><h3>實作 16　貼上練習用的名單</h3>
+    <div class="where">貼在：加入功能(UX)｜貼在同一個 Canvas 對話</div>
+    <pre id="t15">請加上名單設定：畫面上放一顆「名單設定」按鈕，按下後跳出畫面內的視窗，有一個大文字框，提示文字「一行一位：座號 姓名」，下面兩顆按鈕「套用名單」與「取消」。按「套用名單」後，用文字框每一行建立一位學生，全部預設「準時」，統計的應到人數自動調整。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t15">複製</button></div></div>
+  <div class="p" id="p16"><h3>實作 16　可以複製的練習名單</h3>
+    <div class="where">貼在：實作 16 要貼的名單，整段複製</div>
+    <pre id="t16">01 王小明
+02 李小華
+03 陳小美
+04 林大雄
+05 黃小芬
+06 張小傑
+07 吳小玲
+08 蔡小豪
+09 鄭小雯
+10 許小安</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t16">複製</button></div></div>
+  <div class="p" id="p17"><h3>實作 17　分成三頁，一步一頁的引導流程（假多頁）</h3>
+    <div class="where">貼在：設定風格(UI)｜貼在同一個 Canvas 對話</div>
+    <pre id="t17">請把整個畫面改成引導式的三頁，仍然在同一個 index.html 裡，用顯示與隱藏切換，不要開新分頁。頂端一排進度：「1 名單設定」「2 今日點名」「3 統計與回報」，目前這頁亮起；底部固定「上一步」與「下一步」。第 1 頁放：名單文字框（取代原本的名單設定視窗）、「套用名單」，以及一顆醒目的「用目前名單，直接開始點名」，按下直接跳到第 2 頁。第 2 頁放：日期、統計列、學生列。第 3 頁放：累計統計表（取代原本的累計視窗）與「一鍵複製當日缺曠摘要」。每頁塞進一個畫面。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t17">複製</button></div></div>
+  <div class="p" id="p18"><h3>實作 18　誤按防呆，清除某一天要確認</h3>
+    <div class="where">貼在：反饋防呆(UX)｜貼在同一個 Canvas 對話</div>
+    <pre id="t18">請在第 2 頁加一顆紅色「清除這一天」按鈕，按下後跳出畫面內的確認框「確定清除這一天的紀錄嗎？」，有「確定」與「取消」兩顆按鈕；按「確定」才把這一天全班改回「準時」，按「取消」什麼都不做。確認框畫在頁面裡，不要用跳窗。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t18">複製</button></div></div>
+  <div class="p" id="p19"><h3>實作 19　重新整理，停在原來那一頁</h3>
+    <div class="where">貼在：反饋防呆(UX)｜貼在同一個 Canvas 對話</div>
+    <pre id="t19">請把目前停在第幾頁也存進這台電腦的瀏覽器（localStorage），存成文字「page1」「page2」「page3」。下次打開或重新整理網頁，直接回到那一頁。如果瀏覽器不讓儲存，請安靜略過，不要出現錯誤，也不要跳窗。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t19">複製</button></div></div>
+  <div class="p" id="p20"><h3>實作 20　整體換成柔和的暖紙質感</h3>
+    <div class="where">貼在：設定風格(UI)｜貼在同一個 Canvas 對話</div>
+    <pre id="t20">請只改外觀，不改任何功能和文字。整體做出柔和的暖紙質感：字體用 &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif；所有白色卡片圓角 20px、陰影 0 8px 24px rgba(59,43,32,0.08)；標題字級 32px，左邊加一個 📋；頂端與頁面之間留出舒服的空白；日期欄位做成圓角膠囊；底部「上一步」「下一步」做成圓角膠囊，「下一步」用陶土橘 #C2410C 底白字。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t20">複製</button></div></div>
+  <div class="p" id="p21"><h3>實作 21　學生列做得好看</h3>
+    <div class="where">貼在：設定風格(UI)｜貼在同一個 Canvas 對話</div>
+    <pre id="t21">請只改學生列的長相，功能和文字不變。每列：左邊一條 6px 的色條，顏色跟著該生狀態變（準時 #3F6B4F、遲到 #B7791F、請假 #3E5C76、未到 #C2410C）；座號做成 40px 的圓形徽章，底色是該狀態的淡色；姓名 22px；四顆按鈕做成並排的圓角膠囊，亮起的那顆有輕微陰影；滑鼠移到那一列時背景微微變亮；列與列之間留出空隙。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t21">複製</button></div></div>
+  <div class="p" id="p22"><h3>實作 22　頂端統計變成四張數字卡</h3>
+    <div class="where">貼在：設定風格(UI)｜貼在同一個 Canvas 對話</div>
+    <pre id="t22">請只改頂端即時統計的長相，文字和功能不變：改成橫排的卡片，「應到 10 人」一張；「準時」「遲到」「請假」「未到」各一張，卡片上方是小字標籤，下面是 36px 的大數字（標籤在前、數字在後），用該狀態的顏色當數字色，卡片底色用該狀態的淡色（準時 #E3EEE0、遲到 #FBEFD2、請假 #E1E9F0、未到 #FCE7D6）。數字變動時有輕微放大再縮回的動畫。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t22">複製</button></div></div>
+  <div class="p" id="p23"><h3>實作 23　第 1 頁與第 3 頁也做好看</h3>
+    <div class="where">貼在：設定風格(UI)｜貼在同一個 Canvas 對話</div>
+    <pre id="t23">請只調整第 1 頁與第 3 頁的外觀，文字和功能不變。第 1 頁：名單文字框做成白色圓角卡片，「用目前名單，直接開始點名」做成最大最醒目的陶土橘 #C2410C 底白字按鈕，字級 24px，「套用名單」用鼠尾草綠 #3F6B4F。第 3 頁：累計統計表表頭用淡綠 #E3EEE0 底，單數列與雙數列交錯淡底（斑馬紋），「一鍵複製當日缺曠摘要」做成醒目的陶土橘按鈕。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t23">複製</button></div></div>
+  <div class="p" id="p24"><h3>實作 24　全班到齊，彩帶慶祝</h3>
+    <div class="where">貼在：反饋防呆(UX)｜貼在同一個 Canvas 對話</div>
+    <pre id="t24">請在第 2 頁加一顆「全班到齊」按鈕：按下後，全班學生一次改成「準時」，同時畫面灑下彩色紙帶動畫，中央出現大字「全班準時，今天很棒！」，約 3 秒後自動消失；動畫不可以擋住後面的點選。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t24">複製</button></div></div>
+  <div class="p" id="p25"><h3>實作 25　每一頁加一句引導語，帶著老師走</h3>
+    <div class="where">貼在：加入功能(UX)｜貼在同一個 Canvas 對話</div>
+    <pre id="t25">請讓三頁更像引導流程：每頁標題下面加一句引導語，小字、咖啡色 #5B4637。第 1 頁寫「先確認今天的班級名單，沒問題就按下一步」；第 2 頁寫「只要點出遲到、請假、未到的同學，其他人預設是準時」；第 3 頁寫「看一下今天的統計，要回報就複製摘要」。頂端進度旁加上小字「步驟 1 / 3」，換頁時跟著變成「步驟 2 / 3」「步驟 3 / 3」。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t25">複製</button></div></div>
+  <div class="p" id="p26"><h3>修正 26　試用修正，名單改成像 Excel 的表格</h3>
+    <div class="where">貼在：試用修正｜貼在同一個 Canvas 對話</div>
+    <pre id="t26">試用後發現名單不好改，請把第 1 頁的名單文字框改成像 Excel 的表格：兩欄「座號」「姓名」，有格線，表頭固定，每一格都能直接點進去打字，按 Enter 跳到下一列同一欄，按 Tab 跳到右邊一格。表格下方放「新增一列」，每列最右邊放「刪除」。可以從 Excel 複製多列貼進任一格，自動依列填滿。改完任何一格，名單馬上更新，「套用名單」拿掉。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t26">複製</button></div></div>
+  <div class="p" id="p27"><h3>修正 27　試用修正，頂端固定標題列，三頁都看得到日期與時間</h3>
+    <div class="where">貼在：試用修正｜貼在同一個 Canvas 對話</div>
+    <pre id="t27">試用發現標題、今天日期和目前時間在改成三頁之後不見了。請在頁面最上方做一條三頁都看得到的標題列：左邊寫「每日出缺席登記」，右邊顯示今天日期與星期（例如 2026 年 11 月 18 日 星期三），旁邊是每秒跳動的目前時間（例如 08:25:13）。換頁時這一條不動。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t27">複製</button></div></div>
+  <div class="p" id="p28"><h3>修正 28　試用修正，第 1 頁一屏放得下，開始按鈕不被擋住</h3>
+    <div class="where">貼在：試用修正｜貼在同一個 Canvas 對話</div>
+    <pre id="t28">試用發現第 1 頁的名單太長，「用目前名單，直接開始點名」被底部按鈕列擋住了。請讓名單表格有最大高度（約畫面高度的 40%），超過時只在表格裡面捲動，表頭固定；表格下方的「新增一列」與「用目前名單，直接開始點名」一直看得到，整頁不出現捲軸。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t28">複製</button></div></div>
+  <div class="p" id="p29"><h3>實作 29　上傳名單檔，Excel 或 CSV 都可以</h3>
+    <div class="where">貼在：加入功能(UX)｜貼在同一個 Canvas 對話</div>
+    <pre id="t29">請加上名單上傳：第 1 頁名單表格上方放一顆「上傳名單檔」按鈕，可以選 Excel（.xlsx、.xls）或 CSV（.csv）檔。檔案第 1 欄是座號、第 2 欄是姓名，第 1 列如果是「座號」「姓名」的標題就略過。讀進來後，用檔案內容取代目前的名單表格，統計的應到人數自動調整，名單下方顯示「已讀入 N 位同學」。Excel 檔請載入 cdnjs 上的 SheetJS（https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js），CSV 檔自己解析。讀不到時顯示「讀取失敗，請確認檔案格式」，不要用跳窗。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t29">複製</button></div></div>
+  <div class="p" id="p30"><h3>實作 30　用圖片辨識名單</h3>
+    <div class="where">貼在：加入功能(UX)｜貼在同一個 Canvas 對話</div>
+    <pre id="t30">請加上圖片辨識名單：在「上傳名單檔」旁再放一顆「用圖片辨識名單」按鈕，可以選圖片檔（.jpg、.png），例如拍下來的紙本名單。選好後顯示「辨識中…」，把圖片送給 Gemini（呼叫 Canvas 裡可以用的 Gemini API，API 金鑰欄位留空字串，由 Canvas 執行時提供），請它只回傳每行「座號 姓名」的純文字名單，不要其他說明。回來後放進一個確認區：一個可以修改的文字框，下面兩顆按鈕「套用這份名單」「取消」，按「套用這份名單」才取代名單。失敗時顯示「辨識失敗，請改用 Excel 或 CSV」，不要用跳窗。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t30">複製</button></div></div>
+  <div class="p" id="p31"><h3>實作 31　匯出報表，依日期選，下載 Excel 或匯出到 Google 文件</h3>
+    <div class="where">貼在：加入功能(UX)｜貼在同一個 Canvas 對話</div>
+    <pre id="t31">請在第 3 頁累計統計表下面加上匯出報表：兩個日期欄位「從」「到」（預設這個月 1 號到今天），兩顆按鈕「下載成 Excel」「匯出成 Google 文件」。報表每位學生一列：「座號」「姓名」，從起日到迄日每天一欄（寫「準時」「遲到 08:25」「請假：病假」「未到」，沒記過寫「準時」），最後加「遲到次數」「請假次數」「未到次數」。下載用已載入的 SheetJS 存成 xlsx，檔名「出缺席_起日_迄日.xlsx」，沒載入就下載有 BOM 的 CSV。Google 文件：把表複製成可貼上的表格，開新分頁 https://docs.google.com/document/create ，顯示「已複製，請在新文件按 Ctrl+V 貼上」；被擋住就改在畫面內視窗顯示表格。起日晚於迄日顯示「起日不能晚於迄日」，不要用跳窗。
+請只完成上述要求。
+不要動其他程式碼。
+保持原本功能正常。</pre>
+    <div class="bar"><span class="see">做完會看到畫面照影片的樣子</span><button class="cp" data-t="t31">複製</button></div></div>
+  <footer>問問阿嬸　部分畫面與旁白由 AI 生成。功能與選項以你自己的畫面為準。<br><a href="/">回 Vibe Coding 提示詞懶人包</a></footer>
+</main>
+<script>
+document.querySelectorAll("button.cp").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var t = document.getElementById(b.dataset.t).innerText;
+    function done() { b.textContent = "已複製"; b.classList.add("ok"); setTimeout(function () { b.textContent = "複製"; b.classList.remove("ok"); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, fallback); } else fallback();
+    function fallback() { var r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.t)); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand("copy"); done(); } catch (e) { b.textContent = "請手動複製"; } }
+  });
+});
+</script>
+</body>
+</html>
