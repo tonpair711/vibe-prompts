@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>活動抽獎台 — 台灣點心派對</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* 整體字體與防捲動大螢幕設定 */
+    :root {
+      --bg-cream: #FFF6E5;
+      --ink-navy: #22304A;
+      --brand-red: #D8315B;
+      --accent-yellow: #FFC53D;
+    }
+
+    html, body {
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-cream);
+      color: var(--ink-navy);
+      font-family: "Noto Sans TC", "Inter", sans-serif;
+      user-select: none;
+    }
+
+    /* 貼紙感粗框線與硬陰影 */
+    .sticker-box {
+      border: 4px solid var(--ink-navy);
+      box-shadow: 0 6px 0 var(--ink-navy);
+      border-radius: 24px;
+    }
+
+    .sticker-btn {
+      border: 4px solid var(--ink-navy);
+      box-shadow: 0 7px 0 var(--ink-navy);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .sticker-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 3px 0 var(--ink-navy);
+    }
+
+    /* 轉盤外圈紅色粗框與小燈泡 */
+    .wheel-frame {
+      background: #D8315B;
+      border: 6px solid #22304A;
+      box-shadow: 0 10px 0 #22304A, inset 0 0 0 5px #FF758F;
+      position: relative;
+    }
+
+    .bulb {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      border: 2px solid #22304A;
+      background: #FFF3B0;
+      transform: translate(-50%, -50%);
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bulb.lit {
+      background: #FFC53D;
+      box-shadow: 0 0 12px 3px rgba(255, 197, 61, 0.95);
+    }
+
+    /* 轉盤中央「抽」字圓鈕 */
+    .center-draw-btn {
+      background: radial-gradient(circle at 32% 28%, #FF6B8B 0%, #D8315B 65%, #A61C3F 100%);
+      border: 5px solid #22304A;
+      box-shadow: 0 6px 0 #22304A;
+    }
+
+    /* 柔和背景點點裝飾 */
+    .party-bg {
+      background-color: #FFF6E5;
+      background-image:
+        radial-gradient(#FFC53D 1.6px, transparent 1.6px),
+        radial-gradient(#D8315B 1.2px, transparent 1.2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    /* 自訂細捲軸（僅限得獎名單若超長時使用） */
+    .winner-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+    .winner-scroll::-webkit-scrollbar-thumb {
+      background: #22304A;
+      border-radius: 999px;
+    }
+
+    /* 轉盤旋轉過渡與禁用按鈕樣式 */
+    #wheel-rotator {
+      transition: transform 5s cubic-bezier(0.12, 0.82, 0.18, 1);
+      will-change: transform;
+    }
+
+    .btn-disabled-gray {
+      background-color: #CBD5E1 !important;
+      color: #64748B !important;
+      cursor: not-allowed !important;
+      pointer-events: none;
+    }
+
+    /* 彩色紙片動畫 */
+    @keyframes confettiFall {
+      0% {
+        transform: translate3d(0, -24px, 0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--drift, 0px), 105vh, 0) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -24px;
+      pointer-events: none;
+      z-index: 60;
+      border: 2px solid #22304A;
+      animation: confettiFall var(--dur, 2.2s) linear forwards;
+    }
+
+    /* 恭喜大卡片彈出動畫 */
+    @keyframes cardPopIn {
+      0% {
+        transform: scale(0.55) translateY(24px);
+        opacity: 0;
+      }
+      70% {
+        transform: scale(1.04) translateY(-4px);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .congrats-card-anim {
+      animation: cardPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 點心大賽跑背景與跳躍動畫 */
+    .race-stage {
+      background-image: url('https://vibe.tonpair.com/img/track.webp');
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+    }
+
+    @keyframes snackHop {
+      0%, 100% {
+        transform: translateY(0) scaleY(1);
+      }
+      50% {
+        transform: translateY(-9px) scaleY(1.06);
+      }
+    }
+
+    .race-hopping {
+      animation: snackHop 0.32s ease-in-out infinite;
+    }
+
+    /* 扭蛋機舞台與動畫 */
+    .gacha-stage {
+      background: radial-gradient(circle at 50% 25%, #E0F7FF 0%, #BAE6FD 65%, #93C5FD 100%);
+    }
+
+    @keyframes gachaKnobSpin {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(1080deg); }
+    }
+
+    .gacha-knob-spinning {
+      animation: gachaKnobSpin 2.1s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+    }
+
+    @keyframes capsuleTumble {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-14px, -22px) rotate(-35deg); }
+      50% { transform: translate(16px, -30px) rotate(40deg); }
+      75% { transform: translate(-10px, -16px) rotate(-25deg); }
+    }
+
+    .capsule-tumbling {
+      animation: capsuleTumble 0.42s ease-in-out infinite;
+    }
+
+    @keyframes goldShake {
+      0%, 100% { transform: translate(-50%, -50%) scale(1.65) rotate(0deg); }
+      20% { transform: translate(-50%, -50%) scale(1.72) rotate(-14deg); }
+      40% { transform: translate(-50%, -50%) scale(1.72) rotate(14deg); }
+      60% { transform: translate(-50%, -50%) scale(1.72) rotate(-12deg); }
+      80% { transform: translate(-50%, -50%) scale(1.72) rotate(12deg); }
+    }
+
+    .gold-shaking {
+      animation: goldShake 0.78s ease-in-out forwards;
+    }
+
+    /* 夾娃娃機舞台與爪子巡邏動畫 */
+    .claw-stage {
+      background-image: url('https://vibe.tonpair.com/img/night-market.webp');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    @keyframes clawPatrol {
+      0%, 100% { left: 14%; }
+      50% { left: 86%; }
+    }
+
+    .claw-patrolling {
+      animation: clawPatrol 3.2s ease-in-out infinite;
+    }
+
+    /* 戳戳樂舞台與破紙洞樣式 */
+    .poke-stage {
+      background-image: url('https://vibe.tonpair.com/img/night-market.webp');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .poke-board {
+      background: #D8315B;
+      border: 6px solid #FFC53D;
+      box-shadow: 0 10px 0 #22304A, inset 0 0 0 4px #22304A;
+    }
+
+    .poke-hole {
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .poke-hole:not(.poked):hover {
+      transform: scale(1.06);
+    }
+
+    .poke-hole.poked .poke-cover {
+      opacity: 0;
+      transform: scale(0.55) rotate(18deg);
+      pointer-events: none;
+    }
+
+    .poke-cover {
+      transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: inset 0 -5px 0 rgba(34, 48, 74, 0.22), 0 4px 0 #22304A;
+    }
+
+    .poke-ripped-rim {
+      box-shadow: inset 0 0 0 4px rgba(255, 246, 229, 0.92), inset 0 0 0 7px #22304A;
+    }
+  </style>
+</head>
+<body class="party-bg flex flex-col h-screen w-screen overflow-hidden p-3 sm:p-4 gap-3">
+  <!-- 最上方：標題「活動抽獎台」與五個玩法分頁 -->
+  <header class="sticker-box bg-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
+    <div class="flex items-center gap-3">
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-[#FFC53D] border-[3px] border-[#22304A] text-xl font-black shadow-[0_3px_0_#22304A]">
+        台
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-black tracking-wide text-[#22304A]">
+        活動抽獎台
+      </h1>
+      <span class="hidden md:inline-block px-3 py-0.5 rounded-full bg-[#D8315B] text-white text-xs font-bold border-2 border-[#22304A]">
+        台灣點心派對
+      </span>
+    </div>
+
+    <!-- 五個玩法分頁 -->
+    <nav id="tab-bar" class="flex items-center gap-1.5 sm:gap-2 flex-wrap" aria-label="玩法分頁">
+      <button type="button" data-tab="wheel" class="tab-btn px-3.5 py-1.5 rounded-2xl text-sm sm:text-base font-black border-[3px] border-[#22304A] bg-[#FFC53D] text-[#22304A] shadow-[0_3px_0_#22304A] transition">
+        幸運轉盤
+      </button>
+      <button type="button" data-tab="race" class="tab-btn px-3.5 py-1.5 rounded-2xl text-sm sm:text-base font-black border-[3px] border-[#22304A] bg-[#FFF6E5] text-[#22304A] shadow-[0_3px_0_#22304A] hover:bg-[#FFE8B3] transition">
+        點心大賽跑
+      </button>
+      <button type="button" data-tab="gachapon" class="tab-btn px-3.5 py-1.5 rounded-2xl text-sm sm:text-base font-black border-[3px] border-[#22304A] bg-[#FFF6E5] text-[#22304A] shadow-[0_3px_0_#22304A] hover:bg-[#FFE8B3] transition">
+        扭蛋機
+      </button>
+      <button type="button" data-tab="claw" class="tab-btn px-3.5 py-1.5 rounded-2xl text-sm sm:text-base font-black border-[3px] border-[#22304A] bg-[#FFF6E5] text-[#22304A] shadow-[0_3px_0_#22304A] hover:bg-[#FFE8B3] transition">
+        夾娃娃機
+      </button>
+      <button type="button" data-tab="poke" class="tab-btn px-3.5 py-1.5 rounded-2xl text-sm sm:text-base font-black border-[3px] border-[#22304A] bg-[#FFF6E5] text-[#22304A] shadow-[0_3px_0_#22304A] hover:bg-[#FFE8B3] transition">
+        戳戳樂
+      </button>
+    </nav>
+  </header>
+
+  <!-- 主內容區：左邊大舞台 + 底部按鈕（8 欄），右邊得獎名單（4 欄） -->
+  <main class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
+    <!-- 左邊：大舞台與底部按鈕 -->
+    <section class="lg:col-span-8 flex flex-col min-h-0 gap-3 sm:gap-4">
+      <!-- 大舞台卡片 -->
+      <div class="relative flex-1 min-h-0 sticker-box bg-white p-3 sm:p-4 flex items-center justify-center overflow-hidden">
+        <!-- 分頁 1：幸運轉盤 -->
+        <div id="panel-wheel" class="w-full h-full flex items-center justify-center relative">
+          <div class="wheel-frame aspect-square h-[min(97%,760px)] max-w-[97%] rounded-full flex items-center justify-center">
+            <!-- 外圈小燈泡 -->
+            <div id="bulb-ring" class="absolute inset-0 pointer-events-none z-20"></div>
+
+            <!-- 正上方金色指針 -->
+            <div
+              class="absolute -top-5 left-1/2 -translate-x-1/2 z-30 pointer-events-none drop-shadow-[0_5px_0_#22304A]"
+              aria-hidden="true"
+            >
+              <svg width="56" height="68" viewBox="0 0 56 68" fill="none">
+                <path d="M28 64L5 14C3.5 10.5 6 6.5 9.8 6.5H46.2C50 6.5 52.5 10.5 51 14L28 64Z" fill="#FFC53D" stroke="#22304A" stroke-width="5" stroke-linejoin="round"/>
+                <circle cx="28" cy="18" r="6" fill="#FFF6E5" stroke="#22304A" stroke-width="4"/>
+              </svg>
+            </div>
+
+            <!-- 轉盤旋轉本體 -->
+            <div
+              id="wheel-rotator"
+              class="relative w-[88%] h-[88%] rounded-full overflow-hidden border-[5px] border-[#22304A] bg-[#FFF6E5]"
+            >
+              <svg viewBox="0 0 600 600" class="w-full h-full block">
+                <g id="wheel-slices"></g>
+                <g id="wheel-items"></g>
+              </svg>
+            </div>
+
+            <!-- 轉盤中央「抽」字圓鈕 -->
+            <button
+              type="button"
+              id="center-draw-btn"
+              class="center-draw-btn absolute z-30 w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center text-white text-3xl sm:text-4xl font-black tracking-widest cursor-pointer transition-transform active:scale-95"
+              aria-label="抽"
+            >
+              抽
+            </button>
+          </div>
+        </div>
+
+        <!-- 分頁 2：點心大賽跑 -->
+        <div id="panel-race" class="hidden w-full h-full flex-col relative rounded-2xl overflow-hidden race-stage border-[3px] border-[#22304A]">
+          <!-- 上方即時領先列 -->
+          <div class="relative z-20 flex items-center justify-between px-3 py-2 bg-[#FFF6E5]/90 border-b-[3px] border-[#22304A]">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#D8315B] text-white text-xs sm:text-sm font-black border-2 border-[#22304A]">
+                LIVE
+              </span>
+              <span id="race-leader-text" class="text-sm sm:text-lg font-black text-[#22304A]">
+                準備起跑！
+              </span>
+            </div>
+            <span id="race-remaining-text" class="text-xs sm:text-sm font-black text-[#22304A]/80">
+              剩餘 12 位
+            </span>
+          </div>
+
+          <!-- 賽道主體：左起跑線、中間跑道（72%~97% 三排錯開）、右終點旗子 -->
+          <div class="relative flex-1 min-h-0 flex items-stretch">
+            <!-- 左邊起跑線 -->
+            <div class="w-10 sm:w-12 shrink-0 border-r-4 border-dashed border-[#22304A]/70 bg-white/35 flex items-center justify-center">
+              <span class="text-xs font-black text-[#22304A] -rotate-90 whitespace-nowrap tracking-widest">
+                起跑線
+              </span>
+            </div>
+
+            <!-- 跑道 runners 容器 -->
+            <div id="race-lanes" class="relative flex-1 min-h-0 overflow-hidden pr-14 sm:pr-16"></div>
+
+            <!-- 右邊終點旗子 -->
+            <div class="w-12 sm:w-16 shrink-0 border-l-4 border-[#D8315B] bg-white/45 flex flex-col items-center justify-center gap-1 z-10">
+              <span class="text-2xl sm:text-3xl drop-shadow-[0_2px_0_#22304A]">🏁</span>
+              <span class="px-1.5 py-0.5 rounded bg-[#D8315B] text-white text-xs font-black border-2 border-[#22304A]">
+                終點
+              </span>
+            </div>
+          </div>
+
+          <!-- 倒數 3、2、1 遮罩 -->
+          <div id="race-countdown-overlay" class="hidden absolute inset-0 z-30 items-center justify-center bg-[#22304A]/45 pointer-events-none">
+            <div id="race-countdown-num" class="w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-[#FFC53D] border-[6px] border-[#22304A] shadow-[0_8px_0_#22304A] flex items-center justify-center text-6xl sm:text-7xl font-black text-[#D8315B]">
+              3
+            </div>
+          </div>
+        </div>
+
+        <!-- 分頁 3：扭蛋機 -->
+        <div id="panel-gachapon" class="hidden w-full h-full items-center justify-center relative rounded-2xl overflow-hidden gacha-stage border-[3px] border-[#22304A]">
+          <div id="gacha-machine-box" class="relative aspect-square h-[min(96%,720px)] max-w-[96%]">
+            <!-- 玻璃球內部彩色扭蛋層 -->
+            <div
+              id="gacha-dome-balls"
+              class="absolute rounded-full overflow-hidden pointer-events-none z-10"
+              style="left: 29.7%; top: 15.9%; width: 40.6%; height: 40.6%;"
+            ></div>
+
+            <!-- 扭蛋機本體去背圖 -->
+            <img
+              src="https://vibe.tonpair.com/img/gacha.webp"
+              alt="扭蛋機"
+              class="relative z-20 w-full h-full object-contain pointer-events-none select-none drop-shadow-[0_8px_0_rgba(34,48,74,0.18)]"
+              onerror="this.src='https://placehold.co/560x560/BAE6FD/22304A?text=gacha'"
+            />
+
+            <!-- 轉鈕（中心橫 50%、直 67.1%） -->
+            <button
+              type="button"
+              id="gacha-knob"
+              aria-label="扭蛋轉鈕"
+              class="absolute z-30 w-[13%] h-[13%] rounded-full border-4 border-[#22304A] bg-[#FFC53D] shadow-[0_4px_0_#22304A] flex items-center justify-center cursor-pointer"
+              style="left: 50%; top: 67.1%; transform: translate(-50%, -50%);"
+            >
+              <span class="w-full h-1.5 bg-[#22304A] rounded-full"></span>
+            </button>
+
+            <!-- 出口掉落與開蓋的金色扭蛋（起點在出口中心橫 50%、直 81.8%） -->
+            <div
+              id="gacha-gold-capsule"
+              class="hidden absolute z-40 w-20 h-20 pointer-events-none transition-all duration-700 ease-out"
+              style="left: 50%; top: 81.8%; transform: translate(-50%, -50%);"
+            >
+              <div id="gold-cap-top" class="w-full h-1/2 rounded-t-full bg-gradient-to-b from-[#FFE566] to-[#FFC53D] border-[3px] border-[#22304A] transition-transform duration-300 origin-bottom-left"></div>
+              <div class="relative w-full h-1/2 rounded-b-full bg-gradient-to-b from-[#F59E0B] to-[#D97706] border-[3px] border-[#22304A] flex items-center justify-center overflow-visible">
+                <img
+                  id="gold-capsule-snack"
+                  src=""
+                  alt=""
+                  class="w-16 h-16 object-contain -mt-8 opacity-0 transition-all duration-300 drop-shadow-[0_4px_0_rgba(34,48,74,0.3)]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 分頁 4：夾娃娃機 -->
+        <div id="panel-claw" class="hidden w-full h-full items-center justify-center relative rounded-2xl overflow-hidden claw-stage border-[3px] border-[#22304A]">
+          <div id="claw-machine-box" class="relative h-[96%] max-w-[96%] aspect-[1400/1236] flex items-center justify-center">
+            <!-- 玻璃窗範圍：左 10%、上 22%、右 90%、下 62%（寬 80%、高 40%） -->
+            <div
+              id="claw-glass-window"
+              class="absolute z-10 overflow-hidden bg-sky-200/45 backdrop-blur-[1px]"
+              style="left: 10%; top: 22%; width: 80%; height: 40%;"
+            >
+              <!-- 爪子與鋼索 -->
+              <div
+                id="claw-assembly"
+                class="claw-patrolling absolute top-0 -translate-x-1/2 flex flex-col items-center z-20 pointer-events-none"
+                style="left: 50%;"
+              >
+                <div id="claw-cable" class="w-1.5 bg-[#22304A] border-x border-[#FFC53D]" style="height: 24px;"></div>
+                <svg id="claw-head" width="54" height="44" viewBox="0 0 54 44" fill="none" aria-hidden="true">
+                  <rect x="20" y="0" width="14" height="12" rx="4" fill="#FFC53D" stroke="#22304A" stroke-width="3.5"/>
+                  <path id="claw-arm-left" d="M22 11C10 16 6 28 12 40" stroke="#22304A" stroke-width="5.5" stroke-linecap="round"/>
+                  <path id="claw-arm-right" d="M32 11C44 16 48 28 42 40" stroke="#22304A" stroke-width="5.5" stroke-linecap="round"/>
+                </svg>
+                <!-- 被夾起的娃娃 -->
+                <img
+                  id="claw-held-doll"
+                  src=""
+                  alt=""
+                  class="hidden w-16 h-16 object-contain -mt-3 drop-shadow-[0_4px_0_rgba(34,48,74,0.3)]"
+                />
+              </div>
+
+              <!-- 玻璃窗底部娃娃列（含名字牌） -->
+              <div id="claw-dolls-row" class="absolute inset-x-2 bottom-1 flex items-end justify-around gap-1 z-10"></div>
+            </div>
+
+            <!-- 夾娃娃機本體去背圖 -->
+            <img
+              src="https://vibe.tonpair.com/img/claw.webp"
+              alt="夾娃娃機"
+              class="relative z-20 w-full h-full object-contain pointer-events-none select-none drop-shadow-[0_8px_0_rgba(34,48,74,0.22)]"
+              onerror="this.src='https://placehold.co/700x618/FFF6E5/22304A?text=claw'"
+            />
+          </div>
+        </div>
+
+        <!-- 分頁 5：戳戳樂 -->
+        <div id="panel-poke" class="hidden w-full h-full items-center justify-center relative rounded-2xl overflow-hidden poke-stage border-[3px] border-[#22304A] p-3 sm:p-5">
+          <div class="poke-board w-full max-w-[820px] h-full max-h-[560px] rounded-3xl p-4 sm:p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between text-white shrink-0">
+              <span class="px-3 py-1 rounded-full bg-[#FFC53D] text-[#22304A] text-sm font-black border-2 border-[#22304A]">
+                夜市戳戳樂
+              </span>
+              <span id="poke-status-text" class="text-sm sm:text-base font-black tracking-wide drop-shadow-[0_2px_0_#22304A]">
+                猜猜看，大獎在哪一個洞？
+              </span>
+            </div>
+            <div id="poke-grid" class="flex-1 min-h-0 grid grid-cols-5 grid-rows-4 place-items-center gap-2 sm:gap-3"></div>
+          </div>
+        </div>
+
+        <!-- 其他玩法：準備中（保留備用） -->
+        <div id="panel-coming-soon" class="hidden w-full h-full flex-col items-center justify-center text-center gap-4 px-6">
+          <div class="w-24 h-24 rounded-3xl bg-[#FFC53D] border-4 border-[#22304A] shadow-[0_6px_0_#22304A] flex items-center justify-center text-4xl font-black">
+            🎉
+          </div>
+          <h2 id="coming-soon-title" class="text-4xl font-black text-[#22304A]">準備中</h2>
+          <p class="px-6 py-2 rounded-full bg-[#D8315B] text-white text-2xl font-black border-[3px] border-[#22304A] shadow-[0_4px_0_#22304A]">
+            準備中
+          </p>
+          <p class="text-base font-bold text-[#22304A]/75">
+            本階段先完成畫面與分頁切換，敬請期待大螢幕派對玩法！
+          </p>
+        </div>
+
+        <!-- 共用恭喜大卡片（2 秒後自動收起，僅蓋住左邊舞台正中央） -->
+        <div id="congrats-overlay" class="hidden absolute inset-0 z-40 items-center justify-center bg-[#22304A]/45 backdrop-blur-[2px] pointer-events-none">
+          <div id="congrats-card" class="sticker-box bg-[#FFF6E5] px-10 py-8 flex flex-col items-center gap-4 max-w-[90%]">
+            <img
+              id="congrats-img"
+              src=""
+              alt=""
+              class="w-36 h-36 sm:w-44 sm:h-44 object-contain drop-shadow-[0_6px_0_rgba(34,48,74,0.2)]"
+            />
+            <div id="congrats-text" class="text-4xl sm:text-5xl font-black text-[#D8315B] tracking-wide">
+              恭喜 小美！
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 舞台下方：大大的「開始抽」和「編輯名單」 -->
+      <div class="grid grid-cols-2 gap-3 sm:gap-4 shrink-0">
+        <button
+          type="button"
+          id="btn-start-draw"
+          class="sticker-btn bg-[#D8315B] hover:bg-[#E3426B] text-white rounded-3xl py-3.5 sm:py-4 text-2xl sm:text-3xl font-black tracking-widest cursor-pointer"
+        >
+          開始抽
+        </button>
+        <button
+          type="button"
+          id="btn-edit-list"
+          class="sticker-btn bg-[#FFC53D] hover:bg-[#FFD05E] text-[#22304A] rounded-3xl py-3.5 sm:py-4 text-2xl sm:text-3xl font-black tracking-widest cursor-pointer"
+        >
+          編輯名單
+        </button>
+      </div>
+    </section>
+
+    <!-- 右邊：得獎名單（4 欄） -->
+    <aside class="lg:col-span-4 sticker-box bg-white flex flex-col min-h-0 overflow-hidden">
+      <div class="px-4 py-3 bg-[#FFC53D] border-b-4 border-[#22304A] flex items-center justify-between shrink-0">
+        <h2 class="text-xl sm:text-2xl font-black text-[#22304A]">得獎名單</h2>
+        <span id="winner-count" class="px-3 py-0.5 rounded-full bg-white text-[#22304A] text-sm font-black border-2 border-[#22304A]">
+          0 位
+        </span>
+      </div>
+
+      <div id="winner-list" class="winner-scroll flex-1 min-h-0 p-4 flex flex-col items-center justify-center text-center gap-3 overflow-y-auto">
+        <div class="w-16 h-16 rounded-2xl bg-[#FFF6E5] border-[3px] border-[#22304A] flex items-center justify-center text-2xl font-black text-[#D8315B]">
+          🏆
+        </div>
+        <p class="text-lg font-black text-[#22304A]/80">尚未抽出得獎者</p>
+        <p class="text-sm font-bold text-[#22304A]/60">
+          按下左側「開始抽」或轉盤中央「抽」字鈕即可開獎
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 編輯名單面板（中間彈出，不使用 alert/confirm） -->
+  <div id="edit-list-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-[#22304A]/55 backdrop-blur-[2px] p-4">
+    <div class="sticker-box bg-[#FFF6E5] w-full max-w-xl p-5 sm:p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-black text-[#22304A]">編輯名單</h2>
+        <span class="px-3 py-1 rounded-full bg-[#FFC53D] text-[#22304A] text-xs sm:text-sm font-black border-2 border-[#22304A]">
+          一行一個名字（2～30 人）
+        </span>
+      </div>
+
+      <textarea
+        id="edit-list-textarea"
+        rows="10"
+        placeholder="可從 Excel 複製一整欄貼上，一行一個名字"
+        class="w-full rounded-2xl border-[3px] border-[#22304A] bg-white p-3.5 text-base sm:text-lg font-bold text-[#22304A] focus:outline-none focus:ring-4 focus:ring-[#FFC53D] resize-none select-text"
+      ></textarea>
+
+      <div class="flex items-center justify-between min-h-[24px]">
+        <span id="edit-list-error" class="text-sm sm:text-base font-black text-[#D8315B]"></span>
+        <span id="edit-list-count" class="text-xs sm:text-sm font-black text-[#22304A]/75"></span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3">
+        <button
+          type="button"
+          id="btn-apply-list"
+          class="sticker-btn bg-[#D8315B] hover:bg-[#E3426B] text-white rounded-2xl py-2.5 text-lg font-black cursor-pointer"
+        >
+          套用
+        </button>
+        <button
+          type="button"
+          id="btn-cancel-list"
+          class="sticker-btn bg-white hover:bg-[#FFF3B0] text-[#22304A] rounded-2xl py-2.5 text-lg font-black cursor-pointer"
+        >
+          取消
+        </button>
+        <button
+          type="button"
+          id="btn-reset-all"
+          class="sticker-btn bg-[#FFC53D] hover:bg-[#FFD05E] text-[#22304A] rounded-2xl py-2.5 text-lg font-black cursor-pointer"
+        >
+          全部重來
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 十二個點心夥伴設定（去背圖網址 + 對應名單）
+     */
+    const SNACK_SLOTS = [
+      { key: 'boba',      name: '小美', color: '#FFD6E0' },
+      { key: 'bao',       name: '阿明', color: '#FFE5B4' },
+      { key: 'riceball',  name: '小華', color: '#D8F3DC' },
+      { key: 'mango',     name: '阿國', color: '#FFF3B0' },
+      { key: 'pineapple', name: '小芳', color: '#FFE0A3' },
+      { key: 'pudding',   name: '大偉', color: '#FCE1E4' },
+      { key: 'wheelcake', name: '怡君', color: '#E2ECE9' },
+      { key: 'candy',     name: '志豪', color: '#EADCF8' },
+      { key: 'eggtart',   name: '雅婷', color: '#FDE2C4' },
+      { key: 'cotton',    name: '家豪', color: '#D8E2DC' },
+      { key: 'corn',      name: '淑芬', color: '#E9F5DB' },
+      { key: 'popsicle',  name: '俊傑', color: '#CFE8FF' },
+    ];
+
+    /**
+     * 共用抽獎狀態（供幸運轉盤、點心大賽跑、扭蛋機、夾娃娃機、戳戳樂共用同一份名單）
+     */
+    const LotteryShared = {
+      pool: SNACK_SLOTS.map((slot, idx) => ({ ...slot, slotId: idx })),
+      winners: [],
+      isSpinning: false,
+      currentAngle: 0,
+      congratsTimer: null,
+      audioCtx: null,
+
+      /** 戳戳樂本局狀態（前兩個再試一次、第三個大獎） */
+      pokeBoard: {
+        holes: [],
+        pokedCount: 0,
+        grandHoleIndex: -1,
+        pendingWinner: null,
+        autoTimer: null,
+      },
+
+      /** 隨機從剩餘名單挑出一位得獎者 */
+      pickRandomWinner() {
+        if (this.pool.length === 0) return null;
+        const idx = Math.floor(Math.random() * this.pool.length);
+        return { item: this.pool[idx], index: idx };
+      },
+
+      /** 移除已抽中者並寫入得獎名單 */
+      recordWinner(item) {
+        this.pool = this.pool.filter((p) => p.slotId !== item.slotId);
+        this.winners.push(item);
+        renderWinnerList();
+        renderRaceTrack();
+      },
+
+      /** 播放每過一格的「答」一聲（Web Audio API） */
+      playTickSound() {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!this.audioCtx) this.audioCtx = new AudioContextClass();
+          if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
+
+          const now = this.audioCtx.currentTime;
+          const osc = this.audioCtx.createOscillator();
+          const gain = this.audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(760, now);
+          osc.frequency.exponentialRampToValueAtTime(240, now + 0.045);
+
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+
+          osc.connect(gain);
+          gain.connect(this.audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.055);
+        } catch (e) {
+          // 忽略音效限制錯誤
+        }
+      },
+
+      /** 整個舞台撒彩色紙片 */
+      spawnConfetti() {
+        const colors = ['#D8315B', '#FFC53D', '#38BDF8', '#34D399', '#F472B6', '#A78BFA'];
+        const count = 80;
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement('span');
+          piece.className = 'confetti-piece';
+          const size = 10 + Math.random() * 10;
+          piece.style.left = `${Math.random() * 100}vw`;
+          piece.style.width = `${size}px`;
+          piece.style.height = `${size * (0.6 + Math.random() * 0.8)}px`;
+          piece.style.backgroundColor = colors[i % colors.length];
+          piece.style.borderRadius = Math.random() > 0.5 ? '999px' : '3px';
+          piece.style.setProperty('--drift', `${(Math.random() - 0.5) * 260}px`);
+          piece.style.setProperty('--dur', `${1.8 + Math.random() * 1.4}s`);
+          document.body.appendChild(piece);
+          setTimeout(() => piece.remove(), 3400);
+        }
+      },
+
+      /** 共用恭喜大卡片（2 秒後自動收起，僅蓋住左邊舞台正中央） */
+      showCongratsCard(item) {
+        const overlay = document.getElementById('congrats-overlay');
+        const card = document.getElementById('congrats-card');
+        const img = document.getElementById('congrats-img');
+        const text = document.getElementById('congrats-text');
+        if (!overlay || !card || !img || !text) return;
+
+        img.src = `https://vibe.tonpair.com/img/${item.key}.webp`;
+        img.alt = item.key;
+        img.onerror = () => {
+          img.src = `https://placehold.co/160x160/FFF6E5/22304A?text=${encodeURIComponent(item.key)}`;
+        };
+        text.textContent = `恭喜 ${item.name}！`;
+
+        card.classList.remove('congrats-card-anim');
+        void card.offsetWidth;
+        card.classList.add('congrats-card-anim');
+
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+
+        if (this.congratsTimer) clearTimeout(this.congratsTimer);
+        this.congratsTimer = setTimeout(() => {
+          overlay.classList.add('hidden');
+          overlay.classList.remove('flex');
+        }, 2000);
+      },
+    };
+
+    const TAB_LABELS = {
+      wheel: '幸運轉盤',
+      race: '點心大賽跑',
+      gachapon: '扭蛋機',
+      claw: '夾娃娃機',
+      poke: '戳戳樂',
+    };
+
+    /**
+     * 設定抽獎按鈕禁用狀態（轉動/賽跑/扭蛋/夾娃娃/戳戳樂中變灰不能按）
+     */
+    function setDrawButtonsDisabled(disabled) {
+      const startBtn = document.getElementById('btn-start-draw');
+      const centerBtn = document.getElementById('center-draw-btn');
+      const gachaKnob = document.getElementById('gacha-knob');
+      [startBtn, centerBtn, gachaKnob].forEach((btn) => {
+        if (!btn) return;
+        btn.disabled = disabled;
+        btn.classList.toggle('btn-disabled-gray', disabled);
+      });
+    }
+
+    /**
+     * 渲染右側得獎名單
+     */
+    function renderWinnerList() {
+      const listEl = document.getElementById('winner-list');
+      const countEl = document.getElementById('winner-count');
+      if (!listEl || !countEl) return;
+
+      countEl.textContent = `${LotteryShared.winners.length} 位`;
+
+      if (LotteryShared.winners.length === 0) {
+        listEl.className = 'winner-scroll flex-1 min-h-0 p-4 flex flex-col items-center justify-center text-center gap-3 overflow-y-auto';
+        listEl.innerHTML = `
+          <div class="w-16 h-16 rounded-2xl bg-[#FFF6E5] border-[3px] border-[#22304A] flex items-center justify-center text-2xl font-black text-[#D8315B]">
+            🏆
+          </div>
+          <p class="text-lg font-black text-[#22304A]/80">尚未抽出得獎者</p>
+          <p class="text-sm font-bold text-[#22304A]/60">
+            按下左側「開始抽」或轉盤中央「抽」字鈕即可開獎
+          </p>
+        `;
+        return;
+      }
+
+      listEl.className = 'winner-scroll flex-1 min-h-0 p-3 flex flex-col gap-2.5 overflow-y-auto';
+      listEl.innerHTML = LotteryShared.winners
+        .map((w, idx) => `
+          <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-[#FFF6E5] border-[3px] border-[#22304A] shadow-[0_4px_0_#22304A] shrink-0">
+            <span class="w-8 h-8 rounded-xl bg-[#D8315B] text-white text-sm font-black border-2 border-[#22304A] flex items-center justify-center shrink-0">
+              ${idx + 1}
+            </span>
+            <img
+              src="https://vibe.tonpair.com/img/${w.key}.webp"
+              alt="${w.name}"
+              class="w-11 h-11 object-contain shrink-0"
+              onerror="this.src='https://placehold.co/48x48/FFF6E5/22304A?text=${encodeURIComponent(w.key)}'"
+            />
+            <span class="text-xl font-black text-[#22304A] truncate">${w.name}</span>
+          </div>
+        `)
+        .join('');
+    }
+
+    /**
+     * 在轉盤外圈鑲一圈會輪流閃的小燈泡
+     */
+    function renderBulbs() {
+      const ring = document.getElementById('bulb-ring');
+      if (!ring) return;
+      ring.innerHTML = '';
+
+      const bulbCount = 24;
+      const radiusPct = 47.2;
+
+      for (let i = 0; i < bulbCount; i++) {
+        const angleRad = ((i * (360 / bulbCount) - 90) * Math.PI) / 180;
+        const x = 50 + radiusPct * Math.cos(angleRad);
+        const y = 50 + radiusPct * Math.sin(angleRad);
+
+        const bulb = document.createElement('span');
+        bulb.className = `bulb ${i % 2 === 0 ? 'lit' : ''}`;
+        bulb.style.left = `${x}%`;
+        bulb.style.top = `${y}%`;
+        ring.appendChild(bulb);
+      }
+
+      let phase = 0;
+      setInterval(() => {
+        phase = (phase + 1) % 2;
+        const bulbs = ring.querySelectorAll('.bulb');
+        bulbs.forEach((b, idx) => {
+          b.classList.toggle('lit', idx % 2 === phase);
+        });
+      }, 450);
+    }
+
+    /**
+     * 依名字陣列建立共用名單（點心夥伴依序分配，超過 12 人循環）
+     */
+    function buildPoolFromNames(names) {
+      return names.map((name, idx) => {
+        const snack = SNACK_SLOTS[idx % SNACK_SLOTS.length];
+        return {
+          key: snack.key,
+          color: snack.color,
+          name,
+          slotId: idx,
+        };
+      });
+    }
+
+    /**
+     * 解析文字框內容（支援 Excel 整欄貼上、換行、\r\n、最多 30 人）
+     */
+    function parseNamesFromTextarea(rawText) {
+      return String(rawText || '')
+        .split(/\r?\n/)
+        .map((line) => line.replace(/\t+/g, ' ').trim())
+        .filter((line) => line.length > 0)
+        .slice(0, 30);
+    }
+
+    /**
+     * 同步重新渲染所有玩法與得獎名單
+     */
+    function refreshAllViews() {
+      renderWheel();
+      renderRaceTrack();
+      renderGachaponBalls();
+      renderClawDolls();
+      resetPokeBoard();
+      renderWinnerList();
+      setDrawButtonsDisabled(LotteryShared.pool.length === 0);
+    }
+
+    /**
+     * 設定編輯名單面板的錯誤與人數提示
+     */
+    function updateEditListHint() {
+      const textarea = document.getElementById('edit-list-textarea');
+      const countEl = document.getElementById('edit-list-count');
+      const errorEl = document.getElementById('edit-list-error');
+      if (!textarea || !countEl || !errorEl) return;
+
+      const names = parseNamesFromTextarea(textarea.value);
+      countEl.textContent = `目前 ${names.length} 人（上限 30 人）`;
+      if (names.length >= 2) {
+        errorEl.textContent = '';
+      }
+    }
+
+    /**
+     * 開啟 / 關閉編輯名單面板
+     */
+    function openEditListModal() {
+      if (LotteryShared.isSpinning) return;
+      const modal = document.getElementById('edit-list-modal');
+      const textarea = document.getElementById('edit-list-textarea');
+      const errorEl = document.getElementById('edit-list-error');
+      if (!modal || !textarea || !errorEl) return;
+
+      const currentNames = [
+        ...LotteryShared.pool.map((p) => p.name),
+        ...LotteryShared.winners.map((w) => w.name),
+      ];
+      textarea.value = currentNames.join('\n');
+      errorEl.textContent = '';
+      updateEditListHint();
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      textarea.focus();
+    }
+
+    function closeEditListModal() {
+      const modal = document.getElementById('edit-list-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function applyEditList() {
+      const textarea = document.getElementById('edit-list-textarea');
+      const errorEl = document.getElementById('edit-list-error');
+      if (!textarea || !errorEl) return;
+
+      const names = parseNamesFromTextarea(textarea.value);
+      if (names.length < 2) {
+        errorEl.textContent = '至少要 2 個名字';
+        return;
+      }
+
+      errorEl.textContent = '';
+      LotteryShared.winners = [];
+      LotteryShared.pool = buildPoolFromNames(names);
+      LotteryShared.currentAngle = 0;
+
+      const rotator = document.getElementById('wheel-rotator');
+      if (rotator) {
+        rotator.style.transition = 'none';
+        rotator.style.transform = 'rotate(0deg)';
+      }
+
+      refreshAllViews();
+      closeEditListModal();
+    }
+
+    function resetAllLottery() {
+      const currentNames = [
+        ...LotteryShared.pool.map((p) => p.name),
+        ...LotteryShared.winners.map((w) => w.name),
+      ];
+      const baseNames = currentNames.length >= 2
+        ? currentNames.slice(0, 30)
+        : SNACK_SLOTS.map((s) => s.name);
+
+      LotteryShared.winners = [];
+      LotteryShared.pool = buildPoolFromNames(baseNames);
+      LotteryShared.currentAngle = 0;
+
+      const rotator = document.getElementById('wheel-rotator');
+      if (rotator) {
+        rotator.style.transition = 'none';
+        rotator.style.transform = 'rotate(0deg)';
+      }
+
+      refreshAllViews();
+      closeEditListModal();
+    }
+
+    /**
+     * 極座標轉 SVG 笛卡兒座標輔助函式
+     */
+    function polarToCartesian(cx, cy, r, angleDeg) {
+      const rad = ((angleDeg - 90) * Math.PI) / 180;
+      return {
+        x: cx + r * Math.cos(rad),
+        y: cy + r * Math.sin(rad),
+      };
+    }
+
+    function createSlicePath(cx, cy, r, startAngle, endAngle) {
+      const start = polarToCartesian(cx, cy, r, endAngle);
+      const end = polarToCartesian(cx, cy, r, startAngle);
+      const largeArcFlag = endAngle - startAngle <= 180 ? '0' : '1';
+      return [
+        'M', cx, cy,
+        'L', start.x, start.y,
+        'A', r, r, 0, largeArcFlag, 0, end.x, end.y,
+        'Z',
+      ].join(' ');
+    }
+
+    /**
+     * 渲染幸運轉盤（依剩餘名單動態切分扇形）
+     */
+    function renderWheel() {
+      const slicesGroup = document.getElementById('wheel-slices');
+      const itemsGroup = document.getElementById('wheel-items');
+      if (!slicesGroup || !itemsGroup) return;
+
+      slicesGroup.innerHTML = '';
+      itemsGroup.innerHTML = '';
+
+      const pool = LotteryShared.pool;
+      const count = pool.length;
+      if (count === 0) return;
+
+      const cx = 300;
+      const cy = 300;
+      const r = 300;
+      const sliceAngle = 360 / count;
+
+      pool.forEach((slot, i) => {
+        const startAngle = i * sliceAngle;
+        const endAngle = startAngle + sliceAngle;
+        const midAngle = startAngle + sliceAngle / 2;
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', createSlicePath(cx, cy, r, startAngle, endAngle));
+        path.setAttribute('fill', slot.color);
+        path.setAttribute('stroke', '#22304A');
+        path.setAttribute('stroke-width', '4');
+        slicesGroup.appendChild(path);
+
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        const imgRadius = count === 1 ? 0 : 196;
+        const imgPos = polarToCartesian(cx, cy, imgRadius, midAngle);
+        const imgSize = count <= 6 ? 110 : 88;
+
+        const foreignImg = document.createElementNS('http://www.w3.org/2000/svg', 'foreignObject');
+        foreignImg.setAttribute('x', imgPos.x - imgSize / 2);
+        foreignImg.setAttribute('y', imgPos.y - imgSize / 2 - 14);
+        foreignImg.setAttribute('width', imgSize);
+        foreignImg.setAttribute('height', imgSize);
+        foreignImg.setAttribute('transform', `rotate(${midAngle}, ${imgPos.x}, ${imgPos.y - 14})`);
+
+        const img = document.createElement('img');
+        img.src = `https://vibe.tonpair.com/img/${slot.key}.webp`;
+        img.alt = slot.name;
+        img.style.width = '100%';
+        img.style.height = '100%';
+        img.style.objectFit = 'contain';
+        img.style.pointerEvents = 'none';
+        img.onerror = function () {
+          this.src = `https://placehold.co/96x96/FFF6E5/22304A?text=${encodeURIComponent(slot.key)}`;
+        };
+        foreignImg.appendChild(img);
+        g.appendChild(foreignImg);
+
+        const textRadius = count === 1 ? 75 : 254;
+        const textPos = polarToCartesian(cx, cy, textRadius, midAngle);
+        const textEl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        textEl.setAttribute('x', textPos.x);
+        textEl.setAttribute('y', textPos.y);
+        textEl.setAttribute('fill', '#22304A');
+        textEl.setAttribute('font-size', count <= 8 ? '28' : '24');
+        textEl.setAttribute('font-weight', '900');
+        textEl.setAttribute('text-anchor', 'middle');
+        textEl.setAttribute('dominant-baseline', 'middle');
+        textEl.setAttribute('transform', `rotate(${midAngle}, ${textPos.x}, ${textPos.y})`);
+        textEl.textContent = slot.name;
+        g.appendChild(textEl);
+
+        itemsGroup.appendChild(g);
+      });
+    }
+
+    /**
+     * 幸運轉盤抽獎：轉 5 圈以上、約 5 秒停在得獎格中央、每過一格「答」一聲
+     */
+    function spinWheel() {
+      if (LotteryShared.isSpinning) return;
+      const picked = LotteryShared.pickRandomWinner();
+      if (!picked) return;
+
+      const { item: winner, index: winnerIdx } = picked;
+      const count = LotteryShared.pool.length;
+      const sliceAngle = 360 / count;
+
+      LotteryShared.isSpinning = true;
+      setDrawButtonsDisabled(true);
+
+      const rotator = document.getElementById('wheel-rotator');
+      const targetCenterAngle = winnerIdx * sliceAngle + sliceAngle / 2;
+      const desiredMod = (360 - (targetCenterAngle % 360)) % 360;
+      const currentMod = ((LotteryShared.currentAngle % 360) + 360) % 360;
+      let deltaToWinner = desiredMod - currentMod;
+      if (deltaToWinner < 0) deltaToWinner += 360;
+
+      const extraSpins = 360 * 6; // 轉 6 圈（超過 5 圈）
+      const finalAngle = LotteryShared.currentAngle + extraSpins + deltaToWinner;
+      const totalDelta = finalAngle - LotteryShared.currentAngle;
+
+      if (rotator) {
+        rotator.style.transition = 'transform 5s cubic-bezier(0.12, 0.82, 0.18, 1)';
+        rotator.style.transform = `rotate(${finalAngle}deg)`;
+      }
+
+      // 每過一格播放「答」一聲
+      const startTime = performance.now();
+      const duration = 5000;
+      let lastTickIndex = Math.floor(LotteryShared.currentAngle / sliceAngle);
+
+      function tickLoop(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / duration);
+        const eased = 1 - Math.pow(1 - t, 3.2);
+        const currentRot = LotteryShared.currentAngle + totalDelta * eased;
+        const tickIndex = Math.floor(currentRot / sliceAngle);
+        if (tickIndex !== lastTickIndex) {
+          lastTickIndex = tickIndex;
+          LotteryShared.playTickSound();
+        }
+        if (t < 1 && LotteryShared.isSpinning) {
+          requestAnimationFrame(tickLoop);
+        }
+      }
+      requestAnimationFrame(tickLoop);
+
+      LotteryShared.currentAngle = finalAngle;
+
+      setTimeout(() => {
+        LotteryShared.recordWinner(winner);
+        renderWheel();
+        renderGachaponBalls();
+        renderClawDolls();
+        LotteryShared.spawnConfetti();
+        LotteryShared.showCongratsCard(winner);
+        LotteryShared.isSpinning = false;
+        setDrawButtonsDisabled(LotteryShared.pool.length === 0);
+      }, 5050);
+    }
+
+    /**
+     * 渲染「點心大賽跑」跑道（分成三排前後錯開站，腳踩在 72%～97% 紅色跑道）
+     */
+    function renderRaceTrack() {
+      const lanesEl = document.getElementById('race-lanes');
+      const leaderEl = document.getElementById('race-leader-text');
+      const remainEl = document.getElementById('race-remaining-text');
+      if (!lanesEl) return;
+
+      const pool = LotteryShared.pool;
+      if (remainEl) remainEl.textContent = `剩餘 ${pool.length} 位`;
+      if (leaderEl && !LotteryShared.isSpinning) {
+        leaderEl.textContent = pool.length > 0 ? '準備起跑！' : '全員已抽出！';
+      }
+
+      lanesEl.innerHTML = '';
+      const rowTops = [75, 85, 94]; // 三排前後錯開（72%~97% 區間）
+
+      pool.forEach((slot, idx) => {
+        const row = idx % 3;
+        const staggerX = Math.floor(idx / 3) * 2.2;
+
+        const runner = document.createElement('div');
+        runner.className = 'race-runner absolute -translate-y-1/2 flex flex-col items-center pointer-events-none';
+        runner.dataset.slotId = slot.slotId;
+        runner.style.top = `${rowTops[row]}%`;
+        runner.style.left = `${staggerX}%`;
+        runner.style.zIndex = String(10 + row);
+
+        const badge = document.createElement('div');
+        badge.className = 'px-2 py-0.5 rounded-full bg-white text-[#22304A] text-xs font-black border-2 border-[#22304A] shadow-[0_2px_0_#22304A] whitespace-nowrap -mb-2 z-10';
+        badge.textContent = slot.name;
+
+        const img = document.createElement('img');
+        img.src = `https://vibe.tonpair.com/img/${slot.key}.webp`;
+        img.alt = slot.name;
+        img.className = 'h-[20vh] max-h-[128px] w-auto object-contain drop-shadow-[0_4px_0_rgba(34,48,74,0.3)]';
+        img.onerror = function () {
+          this.src = `https://placehold.co/96x96/FFF6E5/22304A?text=${encodeURIComponent(slot.key)}`;
+        };
+
+        runner.appendChild(badge);
+        runner.appendChild(img);
+        lanesEl.appendChild(runner);
+      });
+    }
+
+    /**
+     * 點心大賽跑流程：倒數 3、2、1 -> 約 8 秒跳躍超車 -> 得獎人第一個衝線
+     */
+    function runSnackRace() {
+      if (LotteryShared.isSpinning) return;
+      const picked = LotteryShared.pickRandomWinner();
+      if (!picked) return;
+
+      const winner = picked.item;
+      const runners = Array.from(document.querySelectorAll('.race-runner'));
+      if (runners.length === 0) return;
+
+      LotteryShared.isSpinning = true;
+      setDrawButtonsDisabled(true);
+
+      const overlay = document.getElementById('race-countdown-overlay');
+      const numEl = document.getElementById('race-countdown-num');
+      const leaderEl = document.getElementById('race-leader-text');
+
+      const counts = ['3', '2', '1'];
+      let cIdx = 0;
+
+      if (overlay && numEl) {
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+        numEl.textContent = counts[0];
+      }
+
+      const countTimer = setInterval(() => {
+        cIdx++;
+        if (cIdx < counts.length) {
+          if (numEl) numEl.textContent = counts[cIdx];
+          LotteryShared.playTickSound();
+        } else {
+          clearInterval(countTimer);
+          if (overlay) {
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+          }
+          startRaceAnimation();
+        }
+      }, 750);
+
+      function startRaceAnimation() {
+        const duration = 8000;
+        const startTime = performance.now();
+        const runnerStates = runners.map((el) => {
+          const slotId = Number(el.dataset.slotId);
+          const isWinner = slotId === winner.slotId;
+          const img = el.querySelector('img');
+          if (img) img.classList.add('race-hopping');
+          return {
+            el,
+            img,
+            slotId,
+            isWinner,
+            baseLeft: parseFloat(el.style.left) || 0,
+            phase: Math.random() * Math.PI * 2,
+            freq: 0.7 + Math.random() * 0.9,
+          };
+        });
+
+        let lastTick = 0;
+
+        function frame(now) {
+          const elapsed = now - startTime;
+          const t = Math.min(1, elapsed / duration);
+
+          if (now - lastTick > 380) {
+            lastTick = now;
+            LotteryShared.playTickSound();
+          }
+
+          let currentLeaderName = winner.name;
+          let maxProgress = -1;
+
+          runnerStates.forEach((st) => {
+            let progress;
+            if (st.isWinner) {
+              progress = t < 0.78
+                ? t * 1.05 + Math.sin(t * Math.PI * 4) * 0.04
+                : 0.82 + ((t - 0.78) / 0.22) * 0.18;
+            } else {
+              const wave = Math.sin(elapsed * 0.0022 * st.freq + st.phase) * 0.09;
+              progress = Math.min(0.91, Math.max(0, t * 0.88 + wave));
+            }
+
+            const leftPct = st.baseLeft + progress * (86 - st.baseLeft);
+            st.el.style.left = `${leftPct}%`;
+
+            if (leftPct > maxProgress) {
+              maxProgress = leftPct;
+              const found = LotteryShared.pool.find((p) => p.slotId === st.slotId);
+              if (found) currentLeaderName = found.name;
+            }
+          });
+
+          if (leaderEl) leaderEl.textContent = `目前領先：${currentLeaderName}`;
+
+          if (t < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            runnerStates.forEach((st) => {
+              if (st.img) st.img.classList.remove('race-hopping');
+            });
+
+            LotteryShared.recordWinner(winner);
+            renderWheel();
+            renderGachaponBalls();
+            renderClawDolls();
+            LotteryShared.spawnConfetti();
+            LotteryShared.showCongratsCard(winner);
+            LotteryShared.isSpinning = false;
+            setDrawButtonsDisabled(LotteryShared.pool.length === 0);
+          }
+        }
+
+        requestAnimationFrame(frame);
+      }
+    }
+
+    /**
+     * 渲染「扭蛋機」玻璃球內的彩色扭蛋堆疊（依剩餘名單）
+     */
+    function renderGachaponBalls() {
+      const domeEl = document.getElementById('gacha-dome-balls');
+      if (!domeEl) return;
+
+      const pool = LotteryShared.pool;
+      domeEl.innerHTML = '';
+
+      if (pool.length === 0) return;
+
+      const capsuleColors = ['#FF6B8B', '#FFC53D', '#38BDF8', '#34D399', '#C084FC', '#FB923C'];
+      const cols = 4;
+
+      pool.forEach((slot, idx) => {
+        const rowFromBottom = Math.floor(idx / cols);
+        const col = idx % cols;
+        const jitterX = ((idx * 17) % 11) - 5;
+        const leftPct = 14 + col * 19 + jitterX * 0.45;
+        const bottomPct = 6 + rowFromBottom * 19;
+        const rot = ((idx * 37) % 50) - 25;
+        const color = capsuleColors[idx % capsuleColors.length];
+
+        const ball = document.createElement('div');
+        ball.className = 'gacha-ball absolute w-[23%] h-[23%] rounded-full border-[2.5px] border-[#22304A] flex items-center justify-center overflow-hidden shadow-[inset_0_-4px_0_rgba(0,0,0,0.18)]';
+        ball.style.left = `${leftPct}%`;
+        ball.style.bottom = `${bottomPct}%`;
+        ball.style.background = `linear-gradient(180deg, ${color} 0%, ${color} 52%, #FFF6E5 52%, #FFF6E5 100%)`;
+        ball.style.transform = `rotate(${rot}deg)`;
+
+        const img = document.createElement('img');
+        img.src = `https://vibe.tonpair.com/img/${slot.key}.webp`;
+        img.alt = slot.name;
+        img.className = 'w-[78%] h-[78%] object-contain pointer-events-none';
+        img.onerror = function () {
+          this.src = `https://placehold.co/40x40/FFF6E5/22304A?text=${encodeURIComponent(slot.key)}`;
+        };
+
+        ball.appendChild(img);
+        domeEl.appendChild(ball);
+      });
+    }
+
+    /**
+     * 扭蛋機抽獎流程
+     */
+    function runGachaponDraw() {
+      if (LotteryShared.isSpinning) return;
+      const picked = LotteryShared.pickRandomWinner();
+      if (!picked) return;
+
+      const winner = picked.item;
+      LotteryShared.isSpinning = true;
+      setDrawButtonsDisabled(true);
+
+      const knob = document.getElementById('gacha-knob');
+      const balls = document.querySelectorAll('.gacha-ball');
+      const goldCapsule = document.getElementById('gacha-gold-capsule');
+      const capTop = document.getElementById('gold-cap-top');
+      const snackImg = document.getElementById('gold-capsule-snack');
+
+      if (goldCapsule && capTop && snackImg) {
+        goldCapsule.classList.add('hidden');
+        goldCapsule.classList.remove('gold-shaking');
+        goldCapsule.style.transition = 'none';
+        goldCapsule.style.left = '50%';
+        goldCapsule.style.top = '81.8%';
+        goldCapsule.style.transform = 'translate(-50%, -50%) scale(0.75)';
+        capTop.style.transform = 'rotate(0deg)';
+        snackImg.classList.remove('opacity-100', '-translate-y-4');
+        snackImg.classList.add('opacity-0');
+        snackImg.src = `https://vibe.tonpair.com/img/${winner.key}.webp`;
+        snackImg.alt = winner.name;
+      }
+
+      if (knob) {
+        knob.classList.remove('gacha-knob-spinning');
+        void knob.offsetWidth;
+        knob.classList.add('gacha-knob-spinning');
+      }
+      balls.forEach((b) => b.classList.add('capsule-tumbling'));
+      LotteryShared.playTickSound();
+
+      setTimeout(() => {
+        balls.forEach((b) => b.classList.remove('capsule-tumbling'));
+
+        if (goldCapsule) {
+          goldCapsule.classList.remove('hidden');
+          void goldCapsule.offsetWidth;
+          goldCapsule.style.transition = 'left 0.65s cubic-bezier(0.22, 1, 0.36, 1), top 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)';
+          goldCapsule.style.left = '50%';
+          goldCapsule.style.top = '50%';
+          goldCapsule.style.transform = 'translate(-50%, -50%) scale(1.65)';
+        }
+      }, 2150);
+
+      setTimeout(() => {
+        if (goldCapsule) {
+          goldCapsule.style.transition = 'none';
+          goldCapsule.classList.add('gold-shaking');
+        }
+        LotteryShared.playTickSound();
+      }, 2850);
+
+      setTimeout(() => {
+        if (capTop) {
+          capTop.style.transform = 'rotate(-55deg) translate(-12px, -14px)';
+        }
+        if (snackImg) {
+          snackImg.classList.remove('opacity-0');
+          snackImg.classList.add('opacity-100', '-translate-y-4');
+        }
+        LotteryShared.playTickSound();
+      }, 3680);
+
+      setTimeout(() => {
+        LotteryShared.recordWinner(winner);
+        renderWheel();
+        renderGachaponBalls();
+        renderClawDolls();
+        LotteryShared.spawnConfetti();
+        LotteryShared.showCongratsCard(winner);
+
+        if (goldCapsule) {
+          goldCapsule.classList.add('hidden');
+          goldCapsule.classList.remove('gold-shaking');
+        }
+
+        LotteryShared.isSpinning = false;
+        setDrawButtonsDisabled(LotteryShared.pool.length === 0);
+      }, 4350);
+    }
+
+    /**
+     * 渲染「夾娃娃機」玻璃窗底部的點心夥伴娃娃與名字牌
+     */
+    function renderClawDolls() {
+      const rowEl = document.getElementById('claw-dolls-row');
+      if (!rowEl) return;
+
+      const pool = LotteryShared.pool;
+      rowEl.innerHTML = '';
+
+      pool.forEach((slot) => {
+        const doll = document.createElement('div');
+        doll.className = 'claw-doll flex flex-col items-center shrink-0 transition-opacity duration-200';
+        doll.dataset.slotId = slot.slotId;
+
+        const img = document.createElement('img');
+        img.src = `https://vibe.tonpair.com/img/${slot.key}.webp`;
+        img.alt = slot.name;
+        img.className = 'w-11 h-11 sm:w-14 sm:h-14 object-contain drop-shadow-[0_3px_0_rgba(34,48,74,0.28)]';
+        img.onerror = function () {
+          this.src = `https://placehold.co/56x56/FFF6E5/22304A?text=${encodeURIComponent(slot.key)}`;
+        };
+
+        const badge = document.createElement('span');
+        badge.className = 'px-1.5 py-0.5 rounded-full bg-white text-[#22304A] text-[10px] sm:text-xs font-black border-2 border-[#22304A] leading-tight whitespace-nowrap -mt-1';
+        badge.textContent = slot.name;
+
+        doll.appendChild(img);
+        doll.appendChild(badge);
+        rowEl.appendChild(doll);
+      });
+    }
+
+    /**
+     * 夾娃娃機抽獎流程：
+     * 1. 第一次夾到別人，升到一半滑掉
+     * 2. 第二次夾到得獎人，成功拉到最上面
+     */
+    function runClawDraw() {
+      if (LotteryShared.isSpinning) return;
+      const picked = LotteryShared.pickRandomWinner();
+      if (!picked) return;
+
+      const winner = picked.item;
+      const others = LotteryShared.pool.filter((p) => p.slotId !== winner.slotId);
+      const decoy = others.length > 0 ? others[Math.floor(Math.random() * others.length)] : winner;
+
+      LotteryShared.isSpinning = true;
+      setDrawButtonsDisabled(true);
+
+      const assembly = document.getElementById('claw-assembly');
+      const cable = document.getElementById('claw-cable');
+      const heldDoll = document.getElementById('claw-held-doll');
+      const glassWindow = document.getElementById('claw-glass-window');
+      const dolls = Array.from(document.querySelectorAll('.claw-doll'));
+
+      const getDollCenterPct = (slotId) => {
+        const el = dolls.find((d) => Number(d.dataset.slotId) === slotId);
+        if (!el || !glassWindow) return 50;
+        const wRect = glassWindow.getBoundingClientRect();
+        const dRect = el.getBoundingClientRect();
+        const pct = ((dRect.left + dRect.width / 2 - wRect.left) / wRect.width) * 100;
+        return Math.max(12, Math.min(88, pct));
+      };
+
+      const setDollHidden = (slotId, hidden) => {
+        const el = dolls.find((d) => Number(d.dataset.slotId) === slotId);
+        if (el) el.style.opacity = hidden ? '0' : '1';
+      };
+
+      const resetCable = (heightPx, ms = 600) => {
+        if (!cable) return;
+        cable.style.transition = `height ${ms}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+        cable.style.height = `${heightPx}px`;
+      };
+
+      const moveClawTo = (pct, ms = 750) => {
+        if (!assembly) return;
+        assembly.classList.remove('claw-patrolling');
+        assembly.style.transition = `left ${ms}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+        assembly.style.left = `${pct}%`;
+      };
+
+      const winHeight = glassWindow ? Math.max(95, glassWindow.clientHeight - 82) : 130;
+      const halfHeight = Math.round(winHeight * 0.52);
+
+      // 第一次：移到 decoy 上方 -> 下降 -> 夾起 -> 升到一半滑掉
+      moveClawTo(getDollCenterPct(decoy.slotId), 750);
+      LotteryShared.playTickSound();
+
+      setTimeout(() => resetCable(winHeight, 650), 800);
+
+      setTimeout(() => {
+        setDollHidden(decoy.slotId, true);
+        if (heldDoll) {
+          heldDoll.src = `https://vibe.tonpair.com/img/${decoy.key}.webp`;
+          heldDoll.alt = decoy.name;
+          heldDoll.classList.remove('hidden');
+        }
+        LotteryShared.playTickSound();
+        resetCable(halfHeight, 550);
+      }, 1520);
+
+      setTimeout(() => {
+        // 滑掉
+        if (heldDoll) heldDoll.classList.add('hidden');
+        setDollHidden(decoy.slotId, false);
+        LotteryShared.playTickSound();
+        resetCable(24, 450);
+      }, 2160);
+
+      // 第二次：移到 winner 上方 -> 下降 -> 夾起 -> 成功拉到最上面
+      setTimeout(() => {
+        moveClawTo(getDollCenterPct(winner.slotId), 800);
+        LotteryShared.playTickSound();
+      }, 2700);
+
+      setTimeout(() => resetCable(winHeight, 680), 3560);
+
+      setTimeout(() => {
+        setDollHidden(winner.slotId, true);
+        if (heldDoll) {
+          heldDoll.src = `https://vibe.tonpair.com/img/${winner.key}.webp`;
+          heldDoll.alt = winner.name;
+          heldDoll.classList.remove('hidden');
+        }
+        LotteryShared.playTickSound();
+        resetCable(16, 950);
+      }, 4320);
+
+      setTimeout(() => {
+        if (heldDoll) heldDoll.classList.add('hidden');
+        if (assembly) {
+          assembly.style.left = '50%';
+          assembly.classList.add('claw-patrolling');
+        }
+
+        LotteryShared.recordWinner(winner);
+        renderWheel();
+        renderGachaponBalls();
+        renderClawDolls();
+        LotteryShared.spawnConfetti();
+        LotteryShared.showCongratsCard(winner);
+        LotteryShared.isSpinning = false;
+        setDrawButtonsDisabled(LotteryShared.pool.length === 0);
+      }, 5450);
+    }
+
+    /**
+     * 建立全新的「戳戳樂」板子（20 個圓形紙洞、5 欄 4 列、柔和彩色、1 到 20）
+     */
+    function resetPokeBoard() {
+      if (LotteryShared.pokeBoard.autoTimer) {
+        clearInterval(LotteryShared.pokeBoard.autoTimer);
+        LotteryShared.pokeBoard.autoTimer = null;
+      }
+
+      const holeColors = [
+        '#FFD6E0', '#FFE5B4', '#D8F3DC', '#FFF3B0', '#CFE8FF',
+        '#EADCF8', '#FCE1E4', '#E9F5DB', '#FDE2C4', '#D8E2DC',
+      ];
+
+      const holes = Array.from({ length: 20 }, (_, i) => {
+        const snack = SNACK_SLOTS[i % SNACK_SLOTS.length];
+        return {
+          index: i,
+          number: i + 1,
+          color: holeColors[i % holeColors.length],
+          snackKey: snack.key,
+          poked: false,
+          label: '',
+          isGrand: false,
+        };
+      });
+
+      LotteryShared.pokeBoard = {
+        holes,
+        pokedCount: 0,
+        grandHoleIndex: -1,
+        pendingWinner: null,
+        autoTimer: null,
+      };
+
+      const statusEl = document.getElementById('poke-status-text');
+      if (statusEl) {
+        statusEl.textContent = LotteryShared.pool.length > 0
+          ? '猜猜看，大獎在哪一個洞？'
+          : '全員已抽出！';
+      }
+
+      renderPokeBoard();
+    }
+
+    /**
+     * 渲染「戳戳樂」20 個正圓形紙洞（只留點心夥伴並放大填滿整個洞）
+     */
+    function renderPokeBoard() {
+      const grid = document.getElementById('poke-grid');
+      if (!grid) return;
+
+      const { holes } = LotteryShared.pokeBoard;
+      grid.innerHTML = '';
+
+      holes.forEach((hole) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.holeIndex = String(hole.index);
+        btn.className = `poke-hole relative aspect-square h-full max-w-full rounded-full border-[3px] border-[#22304A] flex items-center justify-center overflow-hidden cursor-pointer ${hole.poked ? 'poked poke-ripped-rim bg-[#FFF6E5]' : ''}`;
+
+        const inner = document.createElement('div');
+        inner.className = 'w-full h-full flex items-center justify-center p-1.5 pointer-events-none';
+
+        const img = document.createElement('img');
+        img.src = `https://vibe.tonpair.com/img/${hole.snackKey}.webp`;
+        img.alt = hole.snackKey;
+        img.className = 'w-full h-full object-contain';
+        img.onerror = function () {
+          this.src = `https://placehold.co/96x96/FFF6E5/22304A?text=${encodeURIComponent(hole.snackKey)}`;
+        };
+
+        inner.appendChild(img);
+
+        const cover = document.createElement('div');
+        cover.className = 'poke-cover absolute inset-0 rounded-full flex items-center justify-center text-lg sm:text-2xl font-black text-[#22304A]';
+        cover.style.backgroundColor = hole.color;
+        cover.textContent = String(hole.number);
+
+        btn.appendChild(inner);
+        btn.appendChild(cover);
+
+        btn.addEventListener('click', () => {
+          if (LotteryShared.isSpinning) return;
+          pokeSingleHole(hole.index, false);
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    /**
+     * 戳破指定紙洞：前兩個再試一次、第三個是大獎
+     */
+    function pokeSingleHole(holeIndex, isAutoMode) {
+      const board = LotteryShared.pokeBoard;
+      const hole = board.holes[holeIndex];
+      if (!hole || hole.poked) return false;
+      if (LotteryShared.pool.length === 0) return false;
+
+      if (!board.pendingWinner) {
+        const picked = LotteryShared.pickRandomWinner();
+        if (!picked) return false;
+        board.pendingWinner = picked.item;
+      }
+
+      board.pokedCount += 1;
+      hole.poked = true;
+      LotteryShared.playTickSound();
+
+      const statusEl = document.getElementById('poke-status-text');
+
+      if (board.pokedCount < 3) {
+        hole.label = '再試一次';
+        hole.isGrand = false;
+        hole.snackKey = SNACK_SLOTS[(board.pokedCount * 3 + holeIndex) % SNACK_SLOTS.length].key;
+        if (statusEl) {
+          statusEl.textContent = '再試一次！';
+        }
+        renderPokeBoard();
+        return false;
+      }
+
+      const winner = board.pendingWinner;
+      hole.label = '大獎';
+      hole.isGrand = true;
+      hole.snackKey = winner.key;
+      board.grandHoleIndex = holeIndex;
+
+      if (statusEl) {
+        statusEl.textContent = `戳中大獎：${winner.name}！`;
+      }
+      renderPokeBoard();
+
+      if (board.autoTimer) {
+        clearInterval(board.autoTimer);
+        board.autoTimer = null;
+      }
+
+      LotteryShared.recordWinner(winner);
+      renderWheel();
+      renderGachaponBalls();
+      renderClawDolls();
+      LotteryShared.spawnConfetti();
+      LotteryShared.showCongratsCard(winner);
+
+      setTimeout(() => {
+        resetPokeBoard();
+        LotteryShared.isSpinning = false;
+        setDrawButtonsDisabled(LotteryShared.pool.length === 0);
+      }, 2100);
+
+      return true;
+    }
+
+    /**
+     * 按「開始抽」自動隨機戳，每次隔 1 秒，直到戳中大獎
+     */
+    function runPokeAutoDraw() {
+      if (LotteryShared.isSpinning) return;
+      const picked = LotteryShared.pickRandomWinner();
+      if (!picked) return;
+
+      const board = LotteryShared.pokeBoard;
+      if (board.pokedCount >= 3 || board.holes.every((h) => h.poked)) {
+        resetPokeBoard();
+      }
+
+      board.pendingWinner = picked.item;
+      LotteryShared.isSpinning = true;
+      setDrawButtonsDisabled(true);
+
+      const pokeOnce = () => {
+        const available = LotteryShared.pokeBoard.holes.filter((h) => !h.poked);
+        if (available.length === 0) return;
+        const target = available[Math.floor(Math.random() * available.length)];
+        pokeSingleHole(target.index, true);
+      };
+
+      pokeOnce();
+      if (LotteryShared.isSpinning) {
+        board.autoTimer = setInterval(() => {
+          if (!LotteryShared.isSpinning) {
+            clearInterval(board.autoTimer);
+            board.autoTimer = null;
+            return;
+          }
+          pokeOnce();
+        }, 1000);
+      }
+    }
+
+    /**
+     * 分頁切換邏輯（幸運轉盤、點心大賽跑、扭蛋機、夾娃娃機、戳戳樂）
+     */
+    function setupTabs() {
+      const buttons = document.querySelectorAll('.tab-btn');
+      const wheelPanel = document.getElementById('panel-wheel');
+      const racePanel = document.getElementById('panel-race');
+      const gachaponPanel = document.getElementById('panel-gachapon');
+      const clawPanel = document.getElementById('panel-claw');
+      const pokePanel = document.getElementById('panel-poke');
+      const comingSoonPanel = document.getElementById('panel-coming-soon');
+      const comingSoonTitle = document.getElementById('coming-soon-title');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (LotteryShared.isSpinning) return;
+          const tabKey = btn.dataset.tab;
+
+          buttons.forEach((b) => {
+            const active = b.dataset.tab === tabKey;
+            b.classList.toggle('bg-[#FFC53D]', active);
+            b.classList.toggle('bg-[#FFF6E5]', !active);
+          });
+
+          wheelPanel.classList.add('hidden');
+          wheelPanel.classList.remove('flex');
+          racePanel.classList.add('hidden');
+          racePanel.classList.remove('flex');
+          gachaponPanel.classList.add('hidden');
+          gachaponPanel.classList.remove('flex');
+          clawPanel.classList.add('hidden');
+          clawPanel.classList.remove('flex');
+          pokePanel.classList.add('hidden');
+          pokePanel.classList.remove('flex');
+          comingSoonPanel.classList.add('hidden');
+          comingSoonPanel.classList.remove('flex');
+
+          if (tabKey === 'wheel') {
+            wheelPanel.classList.remove('hidden');
+            wheelPanel.classList.add('flex');
+            renderWheel();
+          } else if (tabKey === 'race') {
+            racePanel.classList.remove('hidden');
+            racePanel.classList.add('flex');
+            renderRaceTrack();
+          } else if (tabKey === 'gachapon') {
+            gachaponPanel.classList.remove('hidden');
+            gachaponPanel.classList.add('flex');
+            renderGachaponBalls();
+          } else if (tabKey === 'claw') {
+            clawPanel.classList.remove('hidden');
+            clawPanel.classList.add('flex');
+            renderClawDolls();
+          } else if (tabKey === 'poke') {
+            pokePanel.classList.remove('hidden');
+            pokePanel.classList.add('flex');
+            renderPokeBoard();
+          } else {
+            comingSoonPanel.classList.remove('hidden');
+            comingSoonPanel.classList.add('flex');
+            comingSoonTitle.textContent = TAB_LABELS[tabKey] || '玩法';
+          }
+        });
+      });
+    }
+
+    // 初始化
+    try {
+      renderWheel();
+      renderRaceTrack();
+      renderGachaponBalls();
+      renderClawDolls();
+      resetPokeBoard();
+      renderBulbs();
+      renderWinnerList();
+      setupTabs();
+
+      const startBtn = document.getElementById('btn-start-draw');
+      const editBtn = document.getElementById('btn-edit-list');
+      const applyBtn = document.getElementById('btn-apply-list');
+      const cancelBtn = document.getElementById('btn-cancel-list');
+      const resetAllBtn = document.getElementById('btn-reset-all');
+      const editTextarea = document.getElementById('edit-list-textarea');
+      const centerBtn = document.getElementById('center-draw-btn');
+      const gachaKnob = document.getElementById('gacha-knob');
+
+      const handleStartDraw = () => {
+        const activeTab = document.querySelector('.tab-btn.bg-\\[\\#FFC53D\\]')?.dataset.tab || 'wheel';
+        if (activeTab === 'race') {
+          runSnackRace();
+        } else if (activeTab === 'gachapon') {
+          runGachaponDraw();
+        } else if (activeTab === 'claw') {
+          runClawDraw();
+        } else if (activeTab === 'poke') {
+          runPokeAutoDraw();
+        } else if (activeTab === 'wheel') {
+          spinWheel();
+        }
+      };
+
+      if (startBtn) startBtn.addEventListener('click', handleStartDraw);
+      if (editBtn) editBtn.addEventListener('click', openEditListModal);
+      if (applyBtn) applyBtn.addEventListener('click', applyEditList);
+      if (cancelBtn) cancelBtn.addEventListener('click', closeEditListModal);
+      if (resetAllBtn) resetAllBtn.addEventListener('click', resetAllLottery);
+      if (editTextarea) editTextarea.addEventListener('input', updateEditListHint);
+      if (centerBtn) centerBtn.addEventListener('click', handleStartDraw);
+      if (gachaKnob) gachaKnob.addEventListener('click', runGachaponDraw);
+    } catch (err) {
+      console.error('初始化活動抽獎台時發生錯誤：', err);
+    }
+  </script>
+</body>
+</html>
