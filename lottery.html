@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用說的做一個活動抽獎台｜提示詞一鍵複製｜問問阿嬸</title>
+<meta name="description" content="問問阿嬸影片「活動抽獎台」上下集用到的 16 段提示詞，一鍵複製貼給 Gemini，做出轉盤、大賽跑、扭蛋機、夾娃娃機、戳戳樂。">
+<meta name="robots" content="index,follow">
+<style>
+  :root{--bg:#fbf6ec;--card:#fff;--ink:#2b2418;--sub:#6b5f4c;--line:#e6dcc8;--red:#d93a52;--blue:#1d4f91;--code:#f3ecdd}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{background:var(--red);color:#fff;padding:28px 20px 24px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  header .wrap{padding:0}
+  h1{margin:0 0 6px;font-size:26px;line-height:1.35}
+  header p{margin:0;opacity:.95}
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+  nav a{flex:none;text-decoration:none;color:var(--blue);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px}
+  section{margin:30px 0}
+  h2{font-size:21px;margin:0 0 4px;color:var(--blue)}
+  h2 small{font-weight:400;color:var(--sub);font-size:14px;margin-left:6px}
+  .lead{color:var(--sub);margin:0 0 14px}
+  .tip{background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:8px;padding:14px 16px;margin:18px 0}
+  .tip ul{margin:6px 0 0;padding-left:20px}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+  .p h3{margin:0;padding:12px 16px 0;font-size:17px}
+  .where{padding:2px 16px 8px;color:var(--sub);font-size:13.5px}
+  pre{margin:0;padding:14px 16px;background:var(--code);white-space:pre-wrap;word-break:break-word;font:15px/1.7 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;border-top:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .see{color:var(--sub);font-size:14px;flex:1;min-width:160px}
+  button.cp{background:var(--red);color:#fff;border:0;border-radius:8px;padding:9px 20px;font:inherit;font-size:15px;cursor:pointer;min-width:110px}
+  button.cp:hover{filter:brightness(1.07)}
+  button.cp.ok{background:#2a8a55}
+  table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:15px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:#f3ecdd}
+  .play{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .play a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+  .play a b{display:block;color:var(--blue);margin-bottom:2px}
+  .play a span{color:var(--sub);font-size:14px}
+  footer{padding:30px 0 50px;color:var(--sub);font-size:14px;text-align:center}
+  header .wrap{display:flex;align-items:center;gap:18px}header img{height:104px}.go{display:inline-block;background:#ffc53d;color:#1a1a1a;font-weight:700;text-decoration:none;border-radius:999px;padding:9px 22px;margin:4px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="img/aunt.webp" alt="阿嬸"><div>
+  <h1>用說的，做一個活動抽獎台</h1>
+  <p>影片裡貼給 AI 的 16 段話都在這裡，按「複製」，貼給 Gemini 就能用。</p></div>
+</div></header>
+<main class="wrap">
+  <div class="tip"><b>怎麼用</b>
+    <ul>
+      <li>按「複製」，整段一次貼給 AI。一次只貼一段，試過沒問題，再貼下一段。</li>
+      <li>視窗 1 用來談，視窗 2 用來做。視窗 2 從頭到尾都用同一個對話。</li>
+      <li>AI 每次做出來的不會完全一樣。壞掉不用慌，說出你看到什麼，請 AI 修。</li>
+    </ul>
+    <p><a class="go" href="play/event-lottery.html">先玩玩看做好的抽獎台</a></p>
+  </div>
+  <section><h2>上集：把話講清楚</h2>
+  <div class="p"><h3>1　指定角色</h3><div class="where">貼在：視窗 1（一般對話）</div>
+    <pre id="t0">你是一位擅長做網頁小工具的助手，專門幫辦活動的人把抽獎辦得公平又熱鬧。使用的人是一般人，沒有寫過程式。接下來我們要一起規劃一個「活動抽獎台」，做出來的成果是一個 index.html 網頁檔，繁體中文，投影在大螢幕也看得清楚，左邊是抽獎的大舞台，右邊是得獎名單，下面一顆「開始抽」按鈕。我沒講清楚的地方不要自己猜，先問我。現在只負責聽我說：不要寫任何程式碼、不要做出網頁，等我說「開始做」才動手。請只回答「了解」。</pre><div class="bar"><span class="see">AI 只回答「了解」</span><button class="cp" data-t="t0">複製</button></div></div>
+  <div class="p"><h3>2　靈魂拷問：請 AI 問你 5 題</h3><div class="where">貼在：視窗 1（一般對話）</div>
+    <pre id="t1">請幫我規劃這個「活動抽獎台」，尾牙、同學會時投影在大螢幕上，有五種抽獎玩法可以換：轉盤、點心賽跑、扭蛋機、夾娃娃機、戳戳樂。請你自己判斷還有哪些事最需要問我，一題一題問我，一共問 5 題，每題提供數字選項讓我輸入數字。現在只負責提問：不要寫任何程式碼、不要做出網頁。每次只問一題，等我回答完才問下一題。請先問我第一個問題。</pre><div class="bar"><span class="see">AI 一次問一題，輸入數字回答。拿不定主意就打「請你建議」</span><button class="cp" data-t="t1">複製</button></div></div>
+  <div class="p"><h3>3　整理成需求</h3><div class="where">貼在：視窗 1（一般對話）</div>
+    <pre id="t2">請根據我剛才回答的五題，重新整理出一段完整的需求描述。這一步只整理文字，不要寫任何程式碼，也不要做出網頁。</pre><div class="bar"><span class="see">得到一段完整的需求描述，先複製起來</span><button class="cp" data-t="t2">複製</button></div></div>
+  <div class="p"><h3>4　開第二個視窗，先貼角色</h3><div class="where">貼在：視窗 2（新的對話）</div>
+    <pre id="t3">你是一位擅長做網頁小工具的助手，專門幫辦活動的人把抽獎辦得公平又熱鬧。使用的人是一般人，沒有寫過程式。接下來我們要一起規劃一個「活動抽獎台」，做出來的成果是一個 index.html 網頁檔，繁體中文，投影在大螢幕也看得清楚，左邊是抽獎的大舞台，右邊是得獎名單，下面一顆「開始抽」按鈕。我沒講清楚的地方不要自己猜，先問我。現在只負責聽我說：不要寫任何程式碼、不要做出網頁，等我說「開始做」才動手。請只回答「了解」。</pre><div class="bar"><span class="see">AI 只回答「了解」</span><button class="cp" data-t="t3">複製</button></div></div>
+  <div class="p"><h3>5　再貼整理好的需求</h3><div class="where">貼在：視窗 2</div>
+    <pre id="t4">這是我在另一個視窗跟 AI 討論後整理好的需求描述，請先記住。現在還不要寫任何程式碼、不要做出網頁，等我說「開始做」才動手。請只回答「了解」。需求描述：（貼上視窗 1 整理好的那一段）</pre><div class="bar"><span class="see">AI 只回答「了解」</span><button class="cp" data-t="t4">複製</button></div></div>
+  <div class="p"><h3>6　設定風格：先做畫面</h3><div class="where">貼在：視窗 2（選 Canvas）</div>
+    <pre id="t5">開始做。請做一個「活動抽獎台」，一個 index.html，繁體中文，尾牙、同學會投影在大螢幕用。整頁剛好一個畫面高，不要捲動。圖片用網址 https://vibe.tonpair.com/img/檔名.webp ，十二個點心夥伴的檔名是 boba、bao、riceball、mango、pineapple、pudding、wheelcake、candy、eggtart、cotton、corn、popsicle，都是去背圖。風格：台灣點心派對，底色 #FFF6E5，字 #22304A，主色紅 #D8315B，重點黃 #FFC53D，圓角、粗框線、像貼紙。最上面是標題「活動抽獎台」和五個玩法分頁：幸運轉盤、點心大賽跑、扭蛋機、夾娃娃機、戳戳樂。左邊大舞台放轉盤，右邊是得獎名單。轉盤分十二格，柔和的馬卡龍色，每格有一個點心夥伴和名字；外圈是紅色粗框，鑲一圈會輪流閃的小燈泡，正上方有金色指針，中間有「抽」字圓鈕。名字：小美、阿明、小華、阿國、小芳、大偉、怡君、志豪、雅婷、家豪、淑芬、俊傑。舞台下面放大大的「開始抽」和「編輯名單」。這一步只做畫面和分頁切換，其他四個玩法先寫「準備中」，按鈕先不用有功能。不要用跳窗。</pre><div class="bar"><span class="see">轉盤、五個分頁、得獎名單都出現，按鈕還沒有功能</span><button class="cp" data-t="t5">複製</button></div></div>
+  </section>
+  <section><h2>下集：讓它真的能玩</h2>
+  <div class="p"><h3>1　幸運轉盤會轉</h3><div class="where">貼在：視窗 2（選 Canvas）</div>
+    <pre id="t6">請讓幸運轉盤可以抽。按「開始抽」先隨機決定得獎人，轉盤轉 5 圈以上，約 5 秒慢慢停，指針要剛好指到得獎人那一格的中間，每過一格有「答」一聲。停下後整個舞台撒彩色紙片，中間跳出大卡片：得獎人的點心夥伴、「恭喜 小美！」，2 秒後收起來，名字依序進右邊的得獎名單。抽過的人不再抽，並從轉盤拿掉。轉動時按鈕變灰不能按。請只完成上述要求。不要動其他程式碼。保持原本功能正常。</pre><div class="bar"><span class="see">轉 5 秒慢慢停，跳出恭喜卡片</span><button class="cp" data-t="t6">複製</button></div></div>
+  <div class="p"><h3>2　點心大賽跑</h3><div class="where">貼在：視窗 2（選 Canvas）</div>
+    <pre id="t7">請做好「點心大賽跑」分頁。圖片網址同樣是 https://vibe.tonpair.com/img/檔名.webp 。背景用 track.webp 鋪滿舞台（下半部是跑道）。還沒得獎的人各用自己的點心夥伴排在左邊起跑線，頭上有名字牌，右邊有「終點」旗子。按「開始抽」先倒數 3、2、1，大家一跳一跳往右跑，中途會互相超車，大約 8 秒，得獎人第一個到終點。上方即時顯示現在誰領先。得獎人先隨機決定，結束後用同一張恭喜卡片和同一份得獎名單，抽過的人不再出場。請只完成上述要求。不要動、也不要刪掉其他玩法的程式碼。保持原本功能正常。</pre><div class="bar"><span class="see">倒數 3、2、1，衝到終點</span><button class="cp" data-t="t7">複製</button></div></div>
+  <div class="p"><h3>3　扭蛋機</h3><div class="where">貼在：視窗 2（選 Canvas）</div>
+    <pre id="t8">請做好「扭蛋機」分頁。圖片網址同樣是 https://vibe.tonpair.com/img/檔名.webp 。舞台底色淺藍，中間放大大的 gacha.webp（正方形去背圖）。圖上位置用比例算：玻璃球中心在橫 50%、直 36.2%，半徑 20.3%；轉鈕中心在橫 50%、直 67.1%；出口中心在橫 50%、直 81.8%。玻璃球裡裝滿彩色扭蛋，每顆裡面看得到一個點心夥伴，會堆在底部。按「開始抽」，轉鈕轉三圈，扭蛋在球裡翻滾，然後一顆金色扭蛋從出口掉出來，移到舞台中間放大、搖三下、打開。得獎人先隨機決定，結束後用同一張恭喜卡片和同一份得獎名單，抽過的人不再出場。請只完成上述要求。不要動、也不要刪掉其他玩法的程式碼。保持原本功能正常。</pre><div class="bar"><span class="see">掉出一顆金色扭蛋</span><button class="cp" data-t="t8">複製</button></div></div>
+  <div class="p"><h3>4　夾娃娃機</h3><div class="where">貼在：視窗 2（選 Canvas）</div>
+    <pre id="t9">請做好「夾娃娃機」分頁。圖片網址同樣是 https://vibe.tonpair.com/img/檔名.webp 。背景用 night-market.webp 鋪滿舞台，中間放大大的 claw.webp（寬 1400、高 1236 的去背圖）。玻璃窗範圍用比例算：左 10%、上 22%、右 90%、下 62%，娃娃和爪子都只能在這個範圍裡，底下放一層淺藍色。還沒得獎的人用自己的點心夥伴當娃娃，排在玻璃窗底部，下面有名字牌。爪子掛在上方左右慢慢移動，按「開始抽」就移到娃娃上方、下降、夾起來。第一次夾到別人，升到一半滑掉；第二次夾到得獎人，成功拉到最上面。得獎人先隨機決定，結束後用同一張恭喜卡片和同一份得獎名單，抽過的人不再出場。請只完成上述要求。不要動、也不要刪掉其他玩法的程式碼。保持原本功能正常。</pre><div class="bar"><span class="see">第一次滑掉，第二次夾到得獎人</span><button class="cp" data-t="t9">複製</button></div></div>
+  <div class="p"><h3>5　戳戳樂</h3><div class="where">貼在：視窗 2（選 Canvas）</div>
+    <pre id="t10">請做好「戳戳樂」分頁。圖片網址同樣是 https://vibe.tonpair.com/img/檔名.webp 。背景用 night-market.webp 鋪滿舞台，中間一塊紅底黃框的板子，上面有 20 個圓形紙洞，5 欄 4 列，柔和的彩色，寫著 1 到 20。點任何一個洞就戳破，露出破紙邊和裡面的點心夥伴。前兩個洞寫「再試一次」，第三個洞是「大獎」。按「開始抽」會自動隨機戳，每次隔 1 秒，直到戳中大獎。得獎人先隨機決定，結束後用同一張恭喜卡片和同一份得獎名單，抽過的人不再出場。下一輪換一張全新的板子。請只完成上述要求。不要動、也不要刪掉其他玩法的程式碼。保持原本功能正常。</pre><div class="bar"><span class="see">20 個洞，戳中大獎</span><button class="cp" data-t="t10">複製</button></div></div>
+  <div class="p"><h3>6　編輯名單</h3><div class="where">貼在：視窗 2（選 Canvas）</div>
+    <pre id="t11">請讓「編輯名單」可以用。按下後在畫面中間打開面板，有大文字框，一行一個名字，可以從 Excel 複製一整欄貼上，2 到 30 人都可以。下面有「套用」「取消」「全部重來」。套用後五種玩法都換成新名單，點心夥伴依序分配。少於 2 個人時，面板裡用紅字寫「至少要 2 個名字」，不要套用。「全部重來」會清空得獎名單，大家都可以再抽。請只完成上述要求。不要動、也不要刪掉其他玩法的程式碼。保持原本功能正常。</pre><div class="bar"><span class="see">一行一個名字，可以從 Excel 貼上</span><button class="cp" data-t="t11">複製</button></div></div>
+  </section>
+  <section><h2>壞掉了怎麼說：影片裡真的用過的修正</h2>
+  <div class="p"><h3>1　名字錯了、轉盤太小</h3><div class="where">貼在：視窗 2（選 Canvas）</div>
+    <pre id="t12">試用後發現：轉盤有一格的名字變成「#FFF3B0」，應該是「阿國」。請修好，再檢查其他十一個名字都正確。另外轉盤太小，請放大到幾乎填滿舞台的高度，點心夥伴也跟著放大。請只完成上述要求。不要動、也不要刪掉其他玩法的程式碼。保持原本功能正常。</pre><div class="bar"><span class="see">說出看到什麼、應該是什麼</span><button class="cp" data-t="t12">複製</button></div></div>
+  <div class="p"><h3>2　點心跑到天上</h3><div class="where">貼在：視窗 2（選 Canvas）</div>
+    <pre id="t13">試用後發現兩個問題。一，大賽跑的點心夥伴跑到天空和樹上，名字牌也疊在一起。請讓所有人的腳都踩在紅色跑道上，也就是舞台高度 72% 到 97% 之間，分成三排，前後錯開站，前排蓋住後排；夥伴放大到舞台高度的 20%，名字牌貼在各自頭上，最多疊到一點點。跑的時候只左右移動加小跳，不要離開自己那一排。二，恭喜卡片蓋住得獎名單。請讓五種玩法的恭喜卡片都出現在左邊舞台的正中央，灰色遮罩也只蓋舞台。請只完成上述要求。不要動、也不要刪掉其他玩法的程式碼。保持原本功能正常。</pre><div class="bar"><span class="see">說清楚位置，AI 才知道放哪裡</span><button class="cp" data-t="t13">複製</button></div></div>
+  <div class="p"><h3>3　加了新的，壞了舊的</h3><div class="where">貼在：視窗 2（選 Canvas）</div>
+    <pre id="t14">加了扭蛋機之後，轉盤變空白，大賽跑也不能玩，錯誤訊息是「renderWheel is not defined」。你剛才把轉盤和大賽跑的程式刪掉了，請把轉盤、燈泡、大賽跑、得獎名單、按鈕變灰的程式完整補回來，跟加扭蛋機之前一模一樣，並保留新做的扭蛋機。三種玩法都要能抽。請把完整的程式碼重新輸出。</pre><div class="bar"><span class="see">把錯誤訊息照樣貼上，請 AI 補回來</span><button class="cp" data-t="t14">複製</button></div></div>
+  <div class="p"><h3>4　功能沒壞，但可以更好玩</h3><div class="where">貼在：視窗 2（選 Canvas）</div>
+    <pre id="t15">試用後發現戳戳樂有兩個問題。一，紙洞是扁的，戳破之後「再試一次」四個字被切掉。請把紙洞改成正圓形，盡量放大，戳破後點心夥伴和「再試一次」都要完整看得到。二，右上角寫「戳破第 3 個洞就是大獎」，等於先把答案講出來。請改成「猜猜看，大獎在哪一個洞？」，戳到沒中時只寫「再試一次！」，不要寫還差幾個。請只完成上述要求。不要動、也不要刪掉其他玩法的程式碼。保持原本功能正常。</pre><div class="bar"><span class="see">不先講出答案</span><button class="cp" data-t="t15">複製</button></div></div>
+  </section>
+  <footer>問問阿嬸<br>功能與選項以你自己的畫面為準。</footer>
+</main>
+<script>
+document.querySelectorAll("button.cp").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var t = document.getElementById(b.dataset.t).innerText;
+    function done() { b.textContent = "已複製"; b.classList.add("ok"); setTimeout(function () { b.textContent = "複製"; b.classList.remove("ok"); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, fallback); } else fallback();
+    function fallback() { var r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.t)); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand("copy"); done(); } catch (e) { b.textContent = "請手動複製"; } }
+  });
+});
+</script>
+</body>
+</html>
