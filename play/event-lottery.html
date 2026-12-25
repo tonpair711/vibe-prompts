@@ -1159,14 +1159,15 @@
       }
 
       lanesEl.innerHTML = '';
-      const rowTops = [75, 85, 94]; // 三排前後錯開（72%~97% 區間）
+      const rowTops = [77, 87, 97]; // 三排腳底的位置，前後錯開
+      const buddyH = Math.max(48, Math.round((lanesEl.clientHeight || window.innerHeight * 0.5) * 0.21)); // 依跑道實際高度，腳才不會被切掉
 
       pool.forEach((slot, idx) => {
         const row = idx % 3;
-        const staggerX = Math.floor(idx / 3) * 2.2;
+        const staggerX = Math.floor(idx / 3) * 3.4 + row * 1.1;
 
         const runner = document.createElement('div');
-        runner.className = 'race-runner absolute -translate-y-1/2 flex flex-col items-center pointer-events-none';
+        runner.className = 'race-runner absolute -translate-y-full flex flex-col items-center pointer-events-none';
         runner.dataset.slotId = slot.slotId;
         runner.style.top = `${rowTops[row]}%`;
         runner.style.left = `${staggerX}%`;
@@ -1179,7 +1180,8 @@
         const img = document.createElement('img');
         img.src = `https://vibe.tonpair.com/img/${slot.key}.webp`;
         img.alt = slot.name;
-        img.className = 'h-[20vh] max-h-[128px] w-auto object-contain drop-shadow-[0_4px_0_rgba(34,48,74,0.3)]';
+        img.style.height = `${buddyH}px`;
+        img.className = 'w-auto object-contain drop-shadow-[0_4px_0_rgba(34,48,74,0.3)]';
         img.onerror = function () {
           this.src = `https://placehold.co/96x96/FFF6E5/22304A?text=${encodeURIComponent(slot.key)}`;
         };
