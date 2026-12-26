@@ -59,7 +59,7 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
 function note(n,v,redraw,focus){const c=el('div',null,'card'+(n.ok?' ok':'')),h=el('div',null,'top');h.append(el('strong',n.whole?'整支影片':ts(n.t)+' 這裡'));c.append(h);
   if(!n.whole)h.append(el('button','再看一次','',()=>{P.seek(Math.max(0,n.t-4));P.play();scrollTo({top:0,behavior:'smooth'})}));
   if(n.ok){c.append(el('p',n.say),el('p','✓ 已送給 Claude','sent'));return c}
-  const a=el('textarea');a.placeholder='哪裡不好？想怎麼改？照平常講話寫就好';a.setAttribute('aria-label','哪裡不好');a.value=n.say;a.oninput=()=>{n.say=a.value;save()};
+  const a=el('textarea');a.placeholder='哪裡不好？想怎麼改？照平常講話寫就好';a.setAttribute('aria-label','哪裡不好');a.value=n.say;a.oninput=()=>{n.say=a.value;st.textContent='';save()};
   const st=el('p','','fail'),b=el('div',null,'chips'),send=el('button','送出','main',async()=>{if(rec)rec.stop();if(!n.say.trim()){st.textContent='先寫一句哪裡不好再送出。';a.focus();return}send.disabled=true;send.textContent='送出中';
     try{await post({id:n.id,vid:n.vid,video:n.video,t:n.t,whole:n.whole,near:n.near,say:n.say});n.ok=true;save();redraw()}catch(e){send.disabled=false;send.textContent='再送一次';st.textContent=String(e.message)==='403'?'通關碼不對，請用 Claude 給你的完整網址重開。':'沒送出去，內容還在，檢查網路後再送一次。'}});
   b.append(send);
