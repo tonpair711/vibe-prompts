@@ -10,7 +10,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 @media(max-width:560px){.row{flex-wrap:wrap}.row b{flex-basis:100%}}
 </style></head><body><main id="m"></main><nav><div><button id="back">上一步</button><span id="st" class="g"></span><button id="next" class="main">下一步</button></div></nav>
 <script>
-const S=[{"k": "紅筆", "use": "畫圈、點按鈕", "c": [21, 21], "o": [{"n": "現在的：沙沙聲", "f": "sfx/pen-0.mp3"}, {"n": "柔和的麥克筆", "f": "sfx/pen-1.mp3"}, {"n": "小水滴", "f": "sfx/pen-2.mp3"}, {"n": "輕輕一聲「答」", "f": "sfx/pen-3.mp3"}]}, {"k": "出包", "use": "AI 出錯的時候", "c": [1, 1], "o": [{"n": "現在的：叭叭聲", "f": "sfx/oops-0.mp3"}, {"n": "往下掉的兩個音", "f": "sfx/oops-1.mp3"}, {"n": "悶悶的咚咚", "f": "sfx/oops-2.mp3"}]}, {"k": "叮", "use": "片頭", "c": [1, 1], "o": [{"n": "現在的：高音叮", "f": "sfx/ding-0.mp3"}, {"n": "木琴兩個音", "f": "sfx/ding-1.mp3"}, {"n": "低一點的鈴聲", "f": "sfx/ding-2.mp3"}]}, {"k": "蓋章", "use": "片尾「通過」章", "c": [1, 1], "o": [{"n": "現在的：重重一聲", "f": "sfx/stamp-0.mp3"}, {"n": "輕輕敲木頭", "f": "sfx/stamp-1.mp3"}, {"n": "敲一下加好聽的尾音", "f": "sfx/stamp-2.mp3"}]}],V=[{"e": "上集", "src": "line-notice-a.mp4", "fx": [["紅筆", 0.6], ["叮", 1.5], ["紅筆", 5.0], ["出包", 8.3], ["紅筆", 8.4], ["紅筆", 35.7], ["紅筆", 43.5], ["紅筆", 46.7], ["紅筆", 69.7], ["紅筆", 82.6], ["紅筆", 116.3], ["紅筆", 122.4], ["紅筆", 124.2], ["紅筆", 130.7], ["紅筆", 141.2], ["紅筆", 145.3], ["紅筆", 148.4], ["紅筆", 151.1], ["紅筆", 154.0], ["蓋章", 159.4]]}, {"e": "下集", "src": "line-notice-b.mp4", "fx": [["紅筆", 0.6], ["叮", 1.5], ["紅筆", 8.3], ["出包", 8.3], ["紅筆", 34.0], ["紅筆", 39.1], ["紅筆", 47.4], ["紅筆", 50.6], ["紅筆", 53.4], ["紅筆", 69.3], ["紅筆", 76.9], ["紅筆", 94.5], ["紅筆", 97.9], ["紅筆", 103.0], ["紅筆", 109.7], ["紅筆", 135.5], ["紅筆", 138.8], ["紅筆", 142.8], ["紅筆", 146.1], ["紅筆", 152.6], ["紅筆", 155.9], ["紅筆", 160.3], ["紅筆", 166.2], ["蓋章", 181.3]]}];
+const S=[{"k": "紅筆", "use": "畫圈、點按鈕", "c": "上集 21 次，下集 21 次", "o": [{"n": "現在的：沙沙聲", "f": "sfx/pen-0.mp3"}, {"n": "柔和的麥克筆", "f": "sfx/pen-1.mp3"}, {"n": "小水滴", "f": "sfx/pen-2.mp3"}, {"n": "輕輕一聲「答」", "f": "sfx/pen-3.mp3"}]}, {"k": "出包", "use": "AI 出錯的時候", "c": "上集 1 次，下集 1 次", "o": [{"n": "現在的：叭叭聲", "f": "sfx/oops-0.mp3"}, {"n": "往下掉的兩個音", "f": "sfx/oops-1.mp3"}, {"n": "悶悶的咚咚", "f": "sfx/oops-2.mp3"}]}, {"k": "叮", "use": "片頭", "c": "上集 1 次，下集 1 次", "o": [{"n": "現在的：高音叮", "f": "sfx/ding-0.mp3"}, {"n": "木琴兩個音", "f": "sfx/ding-1.mp3"}, {"n": "低一點的鈴聲", "f": "sfx/ding-2.mp3"}]}, {"k": "蓋章", "use": "片尾「通過」章", "c": "上集 1 次，下集 1 次", "o": [{"n": "現在的：重重一聲", "f": "sfx/stamp-0.mp3"}, {"n": "輕輕敲木頭", "f": "sfx/stamp-1.mp3"}, {"n": "敲一下加好聽的尾音", "f": "sfx/stamp-2.mp3"}]}],V=[{"e": "上集", "src": "line-notice-a.mp4", "fx": [["紅筆", 0.6], ["叮", 1.5], ["紅筆", 5.0], ["出包", 8.3], ["紅筆", 8.4], ["紅筆", 35.7], ["紅筆", 43.5], ["紅筆", 46.7], ["紅筆", 69.7], ["紅筆", 82.6], ["紅筆", 116.3], ["紅筆", 122.4], ["紅筆", 124.2], ["紅筆", 130.7], ["紅筆", 141.2], ["紅筆", 145.3], ["紅筆", 148.4], ["紅筆", 151.1], ["紅筆", 154.0], ["蓋章", 159.4]]}, {"e": "下集", "src": "line-notice-b.mp4", "fx": [["紅筆", 0.6], ["叮", 1.5], ["紅筆", 8.3], ["出包", 8.3], ["紅筆", 34.0], ["紅筆", 39.1], ["紅筆", 47.4], ["紅筆", 50.6], ["紅筆", 53.4], ["紅筆", 69.3], ["紅筆", 76.9], ["紅筆", 94.5], ["紅筆", 97.9], ["紅筆", 103.0], ["紅筆", 109.7], ["紅筆", 135.5], ["紅筆", 138.8], ["紅筆", 142.8], ["紅筆", 146.1], ["紅筆", 152.6], ["紅筆", 155.9], ["紅筆", 160.3], ["紅筆", 166.2], ["蓋章", 181.3]]}];
 const KEY='pick-sound-1',LAST=S.length+1,$=s=>document.querySelector(s),m=$('#m');
 let d={step:0,pick:{},quiet:{},marks:[],note:''},ep=0,au=new Audio();
 try{d=Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -18,7 +18,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}},ts=x
 function el(tag,txt,cls,fn){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;if(fn)e.onclick=fn;return e}
 function play(f){au.pause();au=new Audio(f);au.play()}
 function sound(s){
-  m.append(el('h1','「'+s.k+'」的聲音'),el('p','用在：'+s.use+'。上集 '+s.c[0]+' 次，下集 '+s.c[1]+' 次。','g'),el('p','按「聽」試聽，再選一個。'));
+  m.append(el('h1','「'+s.k+'」的聲音'),el('p','用在：'+s.use+'。'+s.c+'。','g'),el('p','按「聽」試聽，再選一個。'));
   [...s.o.map(o=>o.n),'不要聲音'].forEach((n,i)=>{const r=el('div',null,'row'+(d.pick[s.k]===n?' on':''));r.append(el('b',n));
     if(s.o[i])r.append(el('button','▶ 聽','',()=>play(s.o[i].f)));
     r.append(el('button',d.pick[s.k]===n?'✓ 選這個':'選這個','pick',()=>{d.pick[s.k]=n;save();draw()}));m.append(r)});
@@ -38,7 +38,7 @@ function video(){
     r.append(el('button','刪掉這筆','',()=>{d.marks.splice(i,1);save();marks()}));b.append(r,n);list.append(b)})}
   marks()}
 function text(){const o=['【挑音效結果】'];S.forEach(s=>{const q=d.quiet[s.k]||[];o.push(s.k+'：'+(d.pick[s.k]||'沒選（維持現在的）')+(q.length?'，'+q.join('、'):''))});
-  if(d.marks.length){o.push('影片標記：');[...d.marks].sort((a,b)=>a.e===b.e?a.t-b.t:(a.e==='上集'?-1:1)).forEach(k=>o.push('・'+k.e+' '+ts(k.t)+' '+(k.k||'配音或配樂')+'：'+([...k.why,k.note].filter(Boolean).join('、')||'不喜歡')))}
+  if(d.marks.length){o.push('影片標記：');[...d.marks].sort((a,b)=>a.e===b.e?a.t-b.t:V.findIndex(v=>v.e===a.e)-V.findIndex(v=>v.e===b.e)).forEach(k=>o.push('・'+k.e+' '+ts(k.t)+' '+(k.k||'配音或配樂')+'：'+([...k.why,k.note].filter(Boolean).join('、')||'不喜歡')))}
   if(d.note)o.push('其他：'+d.note);return o.join('\n')}
 function result(){
   m.append(el('h1','選好了'),el('p','按「複製」，貼回 Claude 的對話就好。'));
