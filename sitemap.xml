@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 <url><loc>https://vibe.tonpair.com/</loc></url>
 <url><loc>https://vibe.tonpair.com/lottery</loc></url>
 <url><loc>https://vibe.tonpair.com/wheel</loc></url>
 <url><loc>https://vibe.tonpair.com/attendance</loc></url>
-<url><loc>https://vibe.tonpair.com/v/ai-lottery-app</loc></url>
-<url><loc>https://vibe.tonpair.com/v/ai-lottery-games</loc></url>
+<url><loc>https://vibe.tonpair.com/v/ai-lottery-app</loc><video:video><video:thumbnail_loc>https://vibe.tonpair.com/img/v-ai-lottery-app.jpg</video:thumbnail_loc><video:title>AI 做抽獎 APP，只講一句話，頭獎竟是 iPhone？</video:title><video:description>這集用 Gemini 做出一個「活動抽獎台」的完整畫面：幸運轉盤、五個玩法分頁和得獎名單，全程用說的，不用寫程式。
+只跟 AI 講一句話，AI 會自己亂猜；先交代五件事、請 AI 反問、說清楚顏色位置，做出來才是你要的。
+下集會把五種抽獎一個一個實際玩給你看。</video:description><video:player_loc>https://www.youtube.com/embed/Vp2kpkUAQ6w</video:player_loc></video:video></url>
+<url><loc>https://vibe.tonpair.com/v/ai-lottery-games</loc><video:video><video:thumbnail_loc>https://vibe.tonpair.com/img/v-ai-lottery-games.jpg</video:thumbnail_loc><video:title>AI 做抽獎出包，點心飛上天，怎麼叫 AI 改好？</video:title><video:description>這集用 Gemini 做出五種能玩的抽獎：幸運轉盤、點心大賽跑、扭蛋機、夾娃娃機、戳戳樂，還能換成自己的名單。
+AI 做壞了不用重來：說出你看到什麼、貼上錯誤訊息、再加一句不要動其他功能，就能請 AI 改好。</video:description><video:player_loc>https://www.youtube.com/embed/stuPPhz8u4g</video:player_loc></video:video></url>
 </urlset>
