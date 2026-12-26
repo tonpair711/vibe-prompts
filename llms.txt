@@ -1,0 +1,15 @@
+# 問問阿嬸
+
+> 給不熟 AI 的人看的繁體中文教學影片。每支影片有一頁，附提示詞全文、章節、常見問題與逐字稿。
+
+## 影片
+
+- [AI 做抽獎 APP，只講一句話，頭獎竟是 iPhone？](https://vibe.tonpair.com/v/ai-lottery-app)：這集用 Gemini 做出一個「活動抽獎台」的完整畫面：幸運轉盤、五個玩法分頁和得獎名單，全程用說的，不用寫程式。
+- [AI 做抽獎出包，點心飛上天，怎麼叫 AI 改好？](https://vibe.tonpair.com/v/ai-lottery-games)：這集用 Gemini 做出五種能玩的抽獎：幸運轉盤、點心大賽跑、扭蛋機、夾娃娃機、戳戳樂，還能換成自己的名單。
+
+## 提示詞整理
+
+- [Vibe Coding 從 0 開始：每集提示詞](https://vibe.tonpair.com/)
+- [活動抽獎台：提示詞與素材](https://vibe.tonpair.com/lottery)
+- [活動抽獎台轉盤：提示詞](https://vibe.tonpair.com/wheel)
+- [出缺席登記：提示詞](https://vibe.tonpair.com/attendance)
