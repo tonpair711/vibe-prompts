@@ -4,9 +4,13 @@
 <url><loc>https://vibe.tonpair.com/lottery</loc></url>
 <url><loc>https://vibe.tonpair.com/wheel</loc></url>
 <url><loc>https://vibe.tonpair.com/attendance</loc></url>
-<url><loc>https://vibe.tonpair.com/v/ai-lottery-app</loc><video:video><video:thumbnail_loc>https://vibe.tonpair.com/img/v-ai-lottery-app.jpg</video:thumbnail_loc><video:title>AI 做抽獎 APP，只講一句話，頭獎竟是 iPhone？</video:title><video:description>這集用 Gemini 做出一個「活動抽獎台」的完整畫面：幸運轉盤、五個玩法分頁和得獎名單，全程用說的，不用寫程式。
+<url><loc>https://vibe.tonpair.com/v/ai-lottery-app</loc><video:video><video:thumbnail_loc>https://vibe.tonpair.com/img/v-ai-lottery-app.jpg</video:thumbnail_loc><video:title>AI 做 APP：Gemini 抽獎台，頭獎怎麼變 iPhone？</video:title><video:description>這集用 Gemini 做出一個「活動抽獎台」的完整畫面：幸運轉盤、五個玩法分頁和得獎名單，全程用說的，不用寫程式。
 只跟 AI 講一句話，AI 會自己亂猜；先交代五件事、請 AI 反問、說清楚顏色位置，做出來才是你要的。
-下集會把五種抽獎一個一個實際玩給你看。</video:description><video:player_loc>https://www.youtube.com/embed/Vp2kpkUAQ6w</video:player_loc></video:video></url>
-<url><loc>https://vibe.tonpair.com/v/ai-lottery-games</loc><video:video><video:thumbnail_loc>https://vibe.tonpair.com/img/v-ai-lottery-games.jpg</video:thumbnail_loc><video:title>AI 做抽獎出包，點心飛上天，怎麼叫 AI 改好？</video:title><video:description>這集用 Gemini 做出五種能玩的抽獎：幸運轉盤、點心大賽跑、扭蛋機、夾娃娃機、戳戳樂，還能換成自己的名單。
-AI 做壞了不用重來：說出你看到什麼、貼上錯誤訊息、再加一句不要動其他功能，就能請 AI 改好。</video:description><video:player_loc>https://www.youtube.com/embed/stuPPhz8u4g</video:player_loc></video:video></url>
+下集會把五種抽獎一個一個實際玩給你看。</video:description><video:player_loc>https://www.youtube.com/embed/FdG0ap9uqyg</video:player_loc></video:video></url>
+<url><loc>https://vibe.tonpair.com/v/ai-lottery-games</loc><video:video><video:thumbnail_loc>https://vibe.tonpair.com/img/v-ai-lottery-games.jpg</video:thumbnail_loc><video:title>尾牙抽獎用 AI 做，點心全飛上天，怎麼改好？</video:title><video:description>這集用 Gemini 做出五種能玩的抽獎：幸運轉盤、點心大賽跑、扭蛋機、夾娃娃機、戳戳樂，還能換成自己的名單。
+AI 做壞了不用重來：說出你看到什麼、貼上錯誤訊息、再加一句不要動其他功能，就能請 AI 改好。</video:description><video:player_loc>https://www.youtube.com/embed/J_hKdqhRwhY</video:player_loc></video:video></url>
+<url><loc>https://vibe.tonpair.com/v/line-announcement</loc><video:video><video:thumbnail_loc>https://vibe.tonpair.com/img/v-line-announcement.jpg</video:thumbnail_loc><video:title>AI 寫公告，日期是誰加的？用 Gemini 改 LINE 訊息</video:title><video:description>這集用 Gemini 把一段 LINE 口語訊息，改成可以直接發出去的正式公告，從打開網頁到改完每一步都錄給你看。
+主任只說「下禮拜三」，AI 卻自己寫上日期。做法是回到自己的問題按「編輯」，補上正確日期，再按「更新」。</video:description><video:player_loc>https://www.youtube.com/embed/Un-lw91nKO4</video:player_loc></video:video></url>
+<url><loc>https://vibe.tonpair.com/v/email-google-docs</loc><video:video><video:thumbnail_loc>https://vibe.tonpair.com/img/v-email-google-docs.jpg</video:thumbnail_loc><video:title>AI 寫 Email 留一堆方括號，用 Gemini 怎麼改？</video:title><video:description>這集用 Gemini 把公告改成一封正式的 Email，再匯出成 Google 文件，最後把對話釘選、改名，下次找得到。
+AI 寫的信留了一堆方括號沒填，是因為你沒給資料。回到問題補一句「不要留方括號」，信就乾淨了。</video:description><video:player_loc>https://www.youtube.com/embed/5wqOMn2BLOI</video:player_loc></video:video></url>
 </urlset>
