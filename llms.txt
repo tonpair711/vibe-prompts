@@ -16,6 +16,9 @@
 - LINE 壓縮檔詐騙：「名單」zip 先別點！點了照這 5 步：不要點開。這類壓縮檔偽裝成公司公文，解壓縮再執行就可能啟動木馬。 影片：https://youtube.com/shorts/nYxStgW3k3U 文字稿：https://vibe.tonpair.com/news/line-zip-trojan
 - 蘋果扣款失敗簡訊是詐騙嗎？先別點，做這 3 件事：刑事局提醒這類詐騙簡訊暴增。收到扣款通知不代表真的有扣款，先不要點簡訊裡的連結，自己查。 影片：https://youtube.com/shorts/ZaY4SFFhSiM 文字稿：https://vibe.tonpair.com/news/apple-sms-scam
 - 追劇 App 藏木馬？免費短劇 App 可能把存款轉走：要小心。山寨短劇 App 藏木馬，裝了又開無障礙權限，手機就可能被遠端控制。 影片：https://youtube.com/shorts/rwRwjUop-v0 文字稿：https://vibe.tonpair.com/news/drama-app-trojan
+- 停車費詐騙簡訊：只欠幾十塊，要的是你的卡號：可能是。假停車費、假通行費、假點數到期的連結點下去，就可能讓你填出卡號。先不要點簡訊裡的連結。 影片：https://youtube.com/shorts/wtQXu5aj5jc 文字稿：https://vibe.tonpair.com/news/parking-fee-sms
+- 假主管匯款詐騙：老闆用 LINE 叫你匯款，先停一下：打你本來就知道的那支號碼給本人，或走過去當面問，確認之前不要匯。 影片：https://youtube.com/shorts/-sVS7Jm0_Pg 文字稿：https://vibe.tonpair.com/news/boss-transfer-scam
+- LINE 阻擋陌生訊息：幫爸媽打開或關掉這 3 個開關：改三個開關：打開「阻擋訊息」，關掉「允許利用ID加入好友」和「允許被加入好友」。 影片：https://youtube.com/shorts/wpW0LQCQ3hQ 文字稿：https://vibe.tonpair.com/news/parents-line-settings
 
 ## 提示詞整理
 
