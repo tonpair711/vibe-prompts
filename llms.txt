@@ -9,6 +9,14 @@
 - AI 寫公告，日期是誰加的？用 Gemini 改 LINE 訊息：這集用 Gemini 把一段 LINE 口語訊息，改成可以直接發出去的正式公告，從打開網頁到改完每一步都錄給你看。 影片：https://youtu.be/Un-lw91nKO4 提示詞與逐字稿：https://vibe.tonpair.com/v/line-announcement
 - AI 寫 Email 留一堆方括號，用 Gemini 怎麼改？：這集用 Gemini 把公告改成一封正式的 Email，再匯出成 Google 文件，最後把對話釘選、改名，下次找得到。 影片：https://youtu.be/5wqOMn2BLOI 提示詞與逐字稿：https://vibe.tonpair.com/v/email-google-docs
 
+## 防詐快報
+
+- [全部快報](https://vibe.tonpair.com/news/)
+- LINE 沒設電話號碼會被刪帳號嗎？3 步檢查：本片講的期限是 2026/12/31 23:59，已經過了；檢查電話號碼的步驟仍可參考。公告寫的是：只連結 Facebook、又沒設定電話號碼的 LINE 帳號，12 月 31 日 23:59 過後會被刪除（本片講的是 2026 年的期限）。 影片：https://youtube.com/shorts/GoBDOMIoTQI 文字稿：https://vibe.tonpair.com/news/line-phone-number
+- LINE 壓縮檔詐騙：「名單」zip 先別點！點了照這 5 步：不要點開。這類壓縮檔偽裝成公司公文，解壓縮再執行就可能啟動木馬。 影片：https://youtube.com/shorts/nYxStgW3k3U 文字稿：https://vibe.tonpair.com/news/line-zip-trojan
+- 蘋果扣款失敗簡訊是詐騙嗎？先別點，做這 3 件事：刑事局提醒這類詐騙簡訊暴增。收到扣款通知不代表真的有扣款，先不要點簡訊裡的連結，自己查。 影片：https://youtube.com/shorts/ZaY4SFFhSiM 文字稿：https://vibe.tonpair.com/news/apple-sms-scam
+- 追劇 App 藏木馬？免費短劇 App 可能把存款轉走：要小心。山寨短劇 App 藏木馬，裝了又開無障礙權限，手機就可能被遠端控制。 影片：https://youtube.com/shorts/rwRwjUop-v0 文字稿：https://vibe.tonpair.com/news/drama-app-trojan
+
 ## 提示詞整理
 
 - [Vibe Coding 從 0 開始：每集提示詞](https://vibe.tonpair.com/)
