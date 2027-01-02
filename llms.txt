@@ -19,6 +19,16 @@
 - 停車費詐騙簡訊：只欠幾十塊，要的是你的卡號：可能是。假停車費、假通行費、假點數到期的連結點下去，就可能讓你填出卡號。先不要點簡訊裡的連結。 影片：https://youtube.com/shorts/wtQXu5aj5jc 文字稿：https://vibe.tonpair.com/news/parking-fee-sms
 - 假主管匯款詐騙：老闆用 LINE 叫你匯款，先停一下：打你本來就知道的那支號碼給本人，或走過去當面問，確認之前不要匯。 影片：https://youtube.com/shorts/-sVS7Jm0_Pg 文字稿：https://vibe.tonpair.com/news/boss-transfer-scam
 - LINE 阻擋陌生訊息：幫爸媽打開或關掉這 3 個開關：改三個開關：打開「阻擋訊息」，關掉「允許利用ID加入好友」和「允許被加入好友」。 影片：https://youtube.com/shorts/wpW0LQCQ3hQ 文字稿：https://vibe.tonpair.com/news/parents-line-settings
+- 手機卡在系統更新？先斷網：先斷網，再用別支電話打給銀行暫停交易，然後打 165。 影片：https://youtube.com/shorts/VLZqUBoZkeI 文字稿：https://vibe.tonpair.com/news/fake-system-update
+- 手機一直跳廣告？安卓三步清掉：進安全模式移除可疑程式、確認 Play 安全防護有開、把網站通知關掉。 影片：https://youtube.com/shorts/pn8EhbzE9Rc 文字稿：https://vibe.tonpair.com/news/popup-ads-android
+- 聽起來像你小孩，也先掛掉再打回去：先掛掉，用原本存的號碼自己打回去，問到本人為止。 影片：https://youtube.com/shorts/jlE5Hsrqkjs 文字稿：https://vibe.tonpair.com/news/ai-voice-scam
+- 罰單沒繳的信先別付錢：監理機關不會用電子郵件催繳罰單，信裡的連結不要點。 影片：https://youtube.com/shorts/repNWd4HZLo 文字稿：https://vibe.tonpair.com/news/traffic-ticket-scam
+- LINE 紅包要你分享、填密碼？停：要你分享、填密碼或驗證碼的紅包不要理。 影片：https://youtube.com/shorts/VE93_K001II 文字稿：https://vibe.tonpair.com/news/line-red-envelope-scam
+- 手機字太小？一分鐘放大：到手機的設定裡調字型大小或文字大小，不用另外裝程式。 影片：https://youtube.com/shorts/MywiNG_psLM 文字稿：https://vibe.tonpair.com/news/phone-font-size
+- 不用一直問你到哪：地圖分享位置：打開 Google 地圖點右上角頭像，選位置資訊分享，挑時間和對象。 影片：https://youtube.com/shorts/eWL1gao_oAQ 文字稿：https://vibe.tonpair.com/news/maps-share-location
+- LINE 舊照片打不開？先存這兩個地方：過期的多半救不回來，重要照片要先下載或放進相簿。 影片：https://youtube.com/shorts/H57zKnWXRpE 文字稿：https://vibe.tonpair.com/news/line-photo-expired
+- 換手機前，LINE 先做這三步：確認電話、信箱、密碼，備份聊天紀錄，新手機確認資料都在再清舊機。 影片：https://youtube.com/shorts/HN53cWMyqGY 文字稿：https://vibe.tonpair.com/news/line-new-phone
+- 朋友要你幫收簡訊？驗證碼別給：不可以，驗證碼是你自己帳號的鑰匙。 影片：https://youtube.com/shorts/b3ZpjgJC3aQ 文字稿：https://vibe.tonpair.com/news/sms-code-scam
 
 ## 提示詞整理
 
